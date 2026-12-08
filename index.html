@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cơ Lý Thuyết Dynamics - Ôn Thi Cuối Kỳ (Meriam & Kraige)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- KaTeX for Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .katex-display {
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 0.5rem 0;
+        }
+        .tab-active {
+            background-color: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.25);
+        }
+        .svg-diagram {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-md">
+                    <i data-lucide="compass" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Cơ Lý Thuyết: Dynamics</h1>
+                    <p class="text-xs text-slate-500 hidden sm:block">Giáo trình Meriam & Kraige (Ch. 2, 3, 5, 6)</p>
+                </div>
+            </div>
+
+            <!-- Exam Countdown Badge -->
+            <div class="flex items-center space-x-2 sm:space-x-4">
+                <div class="bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center space-x-2">
+                    <i data-lucide="clock" class="w-4 h-4 text-amber-600"></i>
+                    <span class="text-xs sm:text-sm font-semibold text-amber-800" id="header-countdown">Còn -- ngày</span>
+                </div>
+                <button onclick="openBackupModal()" class="p-2 rounded-xl text-slate-600 hover:bg-slate-100 transition" title="Sao lưu / Khôi phục dữ liệu">
+                    <i data-lucide="database" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile & Desktop Navigation Tabs -->
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex space-x-1 sm:space-x-2 overflow-x-auto border-t border-slate-100 bg-slate-50/70">
+            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn tab-active flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition">
+                <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                <span>Tổng quan</span>
+            </button>
+            <button onclick="switchTab('plan')" id="nav-plan" class="nav-btn text-slate-600 hover:bg-slate-200/70 flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition">
+                <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                <span>Lộ trình 20 ngày</span>
+            </button>
+            <button onclick="switchTab('topics')" id="nav-topics" class="nav-btn text-slate-600 hover:bg-slate-200/70 flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition">
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+                <span>Chuyên đề & Công thức</span>
+            </button>
+            <button onclick="switchTab('bank')" id="nav-bank" class="nav-btn text-slate-600 hover:bg-slate-200/70 flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition">
+                <i data-lucide="library" class="w-4 h-4"></i>
+                <span>Ngân hàng bài tập (32)</span>
+            </button>
+            <button onclick="switchTab('exam')" id="nav-exam" class="nav-btn text-slate-600 hover:bg-slate-200/70 flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition">
+                <i data-lucide="timer" class="w-4 h-4"></i>
+                <span>Thi thử bấm giờ</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ==================== TAB 1: DASHBOARD ==================== -->
+        <section id="tab-dashboard" class="tab-section space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Countdown Card -->
+                <div class="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl p-5 text-white shadow-lg flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                        <span class="text-blue-100 text-xs font-semibold uppercase tracking-wider">Mục tiêu ngày thi</span>
+                        <span class="bg-white/20 px-2.5 py-1 rounded-lg text-xs font-bold" id="display-exam-date">28/12/2026</span>
+                    </div>
+                    <div class="my-4">
+                        <div class="text-4xl font-extrabold tracking-tight" id="dash-days-left">20 Ngày</div>
+                        <p class="text-blue-100 text-xs mt-1">Phạm vi: Chương 2, 3, 5, 6 (Meriam & Kraige)</p>
+                    </div>
+                    <div class="w-full bg-blue-900/40 rounded-full h-2">
+                        <div id="dash-time-bar" class="bg-amber-400 h-2 rounded-full transition-all duration-500" style="width: 10%"></div>
+                    </div>
+                </div>
+
+                <!-- Overall Progress Card -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-500 text-xs font-semibold uppercase tracking-wider">Tiến độ bài tập</span>
+                        <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <div class="my-3">
+                        <div class="flex items-baseline space-x-2">
+                            <span class="text-3xl font-extrabold text-slate-900" id="dash-solved-count">0</span>
+                            <span class="text-sm text-slate-500">/ <span id="dash-total-count">32</span> bài trọng tâm</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1" id="dash-review-count">0 bài đánh dấu cần xem lại</p>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-2.5">
+                        <div id="dash-progress-bar" class="bg-emerald-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Daily Goal Card -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-500 text-xs font-semibold uppercase tracking-wider">Nhịp độ ôn tập</span>
+                        <div class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
+                            <i data-lucide="flame" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <div class="my-3">
+                        <div class="text-3xl font-extrabold text-slate-900"><span id="dash-daily-hours">2.5</span> <span class="text-base font-medium text-slate-500">giờ/ngày</span></div>
+                        <p class="text-xs text-slate-500 mt-1" id="dash-plan-completed">Đã hoàn thành 0/20 chặng kế hoạch</p>
+                    </div>
+                    <button onclick="switchTab('plan')" class="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center space-x-1">
+                        <span>Điều chỉnh kế hoạch học</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Topic Progress Breakdown & Today's Task -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- 4 Chapters Progress -->
+                <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-base font-bold text-slate-900 flex items-center space-x-2">
+                            <i data-lucide="bar-chart-3" class="w-5 h-5 text-blue-600"></i>
+                            <span>Tiến độ theo 4 Chuyên đề Trọng tâm</span>
+                        </h2>
+                        <span class="text-xs text-slate-400">Không bao gồm Ch.7 & Ch.8</span>
+                    </div>
+                    <div class="space-y-4" id="dash-chapters-list"></div>
+                </div>
+
+                <!-- Today's Focus Card -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold">Việc cần làm hôm nay</span>
+                            <span class="text-xs text-slate-400" id="today-date-label">08/12/2026</span>
+                        </div>
+                        <div id="today-task-box" class="space-y-3 mt-4"></div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <button onclick="switchTab('bank')" class="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center justify-center space-x-2">
+                            <i data-lucide="play" class="w-4 h-4"></i>
+                            <span>Bắt đầu luyện bài tập ngay</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: STUDY PLANNER ==================== -->
+        <section id="tab-plan" class="tab-section hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Lộ trình ôn tập tự động đến ngày thi</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Phân bổ trọng số theo mức độ quan trọng của từng chương, tự động chừa 2 ngày cuối để tổng ôn & thi thử.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-500 mb-1">Ngày thi</label>
+                            <input type="date" id="input-exam-date" value="2026-12-28" onchange="updateSettings()" class="px-3 py-2 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-500 mb-1">Giờ học / ngày</label>
+                            <input type="number" id="input-daily-hours" value="2.5" min="0.5" max="12" step="0.5" onchange="updateSettings()" class="w-28 px-3 py-2 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="plan-days-grid"></div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: TOPICS & FORMULAS ==================== -->
+        <section id="tab-topics" class="tab-section hidden space-y-6">
+            <div class="flex flex-wrap gap-2" id="topic-pills"></div>
+            <div id="topic-detail-container" class="space-y-6"></div>
+        </section>
+
+        <!-- ==================== TAB 4: PROBLEM BANK ==================== -->
+        <section id="tab-bank" class="tab-section hidden space-y-6">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+                <div class="flex flex-wrap gap-2 flex-1">
+                    <select id="filter-chapter" onchange="renderProblemBank()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="all">Tất cả chuyên đề (Ch. 2, 3, 5, 6)</option>
+                        <option value="ch2">Chuyên đề 1: Động học chất điểm (Ch.2 - 8 bài)</option>
+                        <option value="ch3">Chuyên đề 2: Động lực học chất điểm (Ch.3 - 8 bài)</option>
+                        <option value="ch5">Chuyên đề 3: Động học vật rắn phẳng (Ch.5 - 8 bài)</option>
+                        <option value="ch6">Chuyên đề 4: Động lực học vật rắn phẳng (Ch.6 - 8 bài)</option>
+                    </select>
+
+                    <select id="filter-difficulty" onchange="renderProblemBank()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="all">Mọi độ khó</option>
+                        <option value="basic">Cơ bản (Nền tảng)</option>
+                        <option value="medium">Trung bình (Chuẩn đề thi)</option>
+                        <option value="hard">Khó (Phân loại)</option>
+                    </select>
+
+                    <select id="filter-status" onchange="renderProblemBank()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="all">Tất cả trạng thái</option>
+                        <option value="unsolved">Chưa làm</option>
+                        <option value="solved">Đã hoàn thành</option>
+                        <option value="review">Cần xem lại (Đánh dấu)</option>
+                    </select>
+                </div>
+
+                <div class="text-xs text-slate-500 font-medium text-right" id="bank-count-label">
+                    Hiển thị 32 bài tập
+                </div>
+            </div>
+
+            <div class="space-y-4" id="problems-list-container"></div>
+        </section>
+
+        <!-- ==================== TAB 5: MOCK EXAM ==================== -->
+        <section id="tab-exam" class="tab-section hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Phòng Thi Thử Cuối Kỳ (90 Phút)</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Cấu trúc mô phỏng đề thi chuẩn: 1 câu Động học (Ch.2/Ch.5) + 2 câu Động lực học (Ch.3/Ch.6).</p>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-slate-900 text-white px-4 py-2 rounded-xl font-mono text-lg font-bold flex items-center space-x-2">
+                            <i data-lucide="timer" class="w-5 h-5 text-amber-400"></i>
+                            <span id="exam-timer">90:00</span>
+                        </div>
+                        <button onclick="generateMockExam()" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition flex items-center space-x-1.5">
+                            <i data-lucide="shuffle" class="w-4 h-4"></i>
+                            <span>Tạo đề mới</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="mock-exam-container" class="mt-6 space-y-6"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Backup & Restore Modal -->
+    <div id="backup-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-bold text-slate-900 flex items-center space-x-2">
+                    <i data-lucide="database" class="w-5 h-5 text-blue-600"></i>
+                    <span>Sao lưu & Đồng bộ Tiến độ</span>
+                </h3>
+                <button onclick="closeBackupModal()" class="text-slate-400 hover:text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-500 mb-4 leading-relaxed">
+                Tiến độ học tập của bạn được lưu tự động trên trình duyệt này. Bạn có thể xuất dữ liệu ra mã JSON để chuyển sang điện thoại hoặc máy tính khác.
+            </p>
+            <div class="space-y-3">
+                <button onclick="exportProgress()" class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold rounded-xl transition flex items-center justify-center space-x-2">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>Sao chép mã sao lưu vào Clipboard</span>
+                </button>
+                <div class="pt-2 border-t border-slate-100">
+                    <label class="block text-xs font-medium text-slate-600 mb-1">Dán mã JSON để khôi phục:</label>
+                    <textarea id="import-json-input" rows="3" class="w-full p-2.5 border border-slate-200 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder='{"solvedIds": [...], "reviewIds": [...]}'></textarea>
+                    <button onclick="importProgress()" class="mt-2 w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold rounded-xl transition">
+                        Khôi phục dữ liệu
+                    </button>
+                </div>
+            </div>
+            <div id="backup-msg" class="mt-3 text-xs text-center font-medium hidden"></div>
+        </div>
+    </div>
+
+    <!-- Application Logic & Data -->
+    <script>
+        // ==================== 1. CURRICULUM & FORMULA DATA ====================
+        const CHAPTERS = [
+            {
+                id: 'ch2',
+                code: 'Chapter 2',
+                title: 'Động học chất điểm',
+                enTitle: 'Kinematics of Particles',
+                weight: 20,
+                daysAllocated: 4,
+                color: 'blue',
+                summary: 'Nghiên cứu quy luật hình học của chuyển động chất điểm (vị trí, vận tốc, gia tốc) trong các hệ tọa độ khác nhau mà chưa xét đến nguyên nhân gây ra chuyển động.',
+                formulas: [
+                    {
+                        name: '1. Chuyển động thẳng (Rectilinear Motion)',
+                        tex: 'v = \\dot{s} = \\frac{ds}{dt}, \\quad a = \\dot{v} = \\ddot{s} = \\frac{dv}{dt}, \\quad a\\,ds = v\\,dv'
+                    },
+                    {
+                        name: '2. Hệ tọa độ Tiếp tuyến - Pháp tuyến (n-t Coordinates)',
+                        tex: '\\mathbf{v} = v\\mathbf{e}_t, \\quad \\mathbf{a} = a_t\\mathbf{e}_t + a_n\\mathbf{e}_n = \\dot{v}\\mathbf{e}_t + \\frac{v^2}{\\rho}\\mathbf{e}_n'
+                    },
+                    {
+                        name: '3. Hệ tọa độ Cực (Polar Coordinates r-θ)',
+                        tex: '\\mathbf{v} = \\dot{r}\\mathbf{e}_r + r\\dot{\\theta}\\mathbf{e}_\\theta, \\quad \\mathbf{a} = (\\ddot{r} - r\\dot{\\theta}^2)\\mathbf{e}_r + (r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta})\\mathbf{e}_\\theta'
+                    },
+                    {
+                        name: '4. Chuyển động tương đối (Hệ quy chiếu tịnh tiến)',
+                        tex: '\\mathbf{r}_A = \\mathbf{r}_B + \\mathbf{r}_{A/B}, \\quad \\mathbf{v}_A = \\mathbf{v}_B + \\mathbf{v}_{A/B}, \\quad \\mathbf{a}_A = \\mathbf{a}_B + \\mathbf{a}_{A/B}'
+                    }
+                ],
+                tips: [
+                    'Khi đề bài cho gia tốc theo vận tốc a(v) hoặc vị trí a(s), dùng ngay phương trình vi phân tách biến v dv = a ds.',
+                    'Trong hệ tọa độ n-t, gia tốc pháp tuyến luôn hướng về tâm cong của quỹ đạo và bằng v²/ρ (với đường thẳng ρ → ∞ nên a_n = 0).',
+                    'Với bài toán ròng rọc nhiều dây, thiết lập phương trình chiều dài dây không đổi L = const rồi đạo hàm 2 lần theo thời gian để tìm liên hệ v và a.'
+                ]
+            },
+            {
+                id: 'ch3',
+                code: 'Chapter 3',
+                title: 'Động lực học chất điểm',
+                enTitle: 'Kinetics of Particles',
+                weight: 25,
+                daysAllocated: 5,
+                color: 'emerald',
+                summary: 'Thiết lập mối quan hệ giữa lực tác dụng lên chất điểm và gia tốc của nó thông qua Định luật II Newton, Định lý Công - Động năng và Xung lượng - Động lượng.',
+                formulas: [
+                    {
+                        name: '1. Định luật II Newton (Equations of Motion)',
+                        tex: '\\sum \\mathbf{F} = m\\mathbf{a} \\implies \\begin{cases} \\sum F_x = ma_x, & \\sum F_y = ma_y \\\\ \\sum F_n = m\\frac{v^2}{\\rho}, & \\sum F_t = m\\dot{v} \\\\ \\sum F_r = m(\\ddot{r} - r\\dot{\\theta}^2), & \\sum F_\\theta = m(r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta}) \\end{cases}'
+                    },
+                    {
+                        name: '2. Định lý Công - Động năng & Bảo toàn cơ năng',
+                        tex: 'U_{1-2} = \\Delta T = T_2 - T_1 \\quad (T = \\frac{1}{2}mv^2), \\qquad T_1 + V_{g1} + V_{e1} + U\'_{1-2} = T_2 + V_{g2} + V_{e2}'
+                    },
+                    {
+                        name: '3. Thế năng trọng trường và Thế năng đàn hồi lò xo',
+                        tex: 'V_g = mgh, \\qquad V_e = \\frac{1}{2}kx^2 \\quad (x = L - L_0)'
+                    },
+                    {
+                        name: '4. Xung lượng - Động lượng & Va chạm (Impact)',
+                        tex: '\\int_{t_1}^{t_2} \\sum \\mathbf{F}\\,dt = m\\mathbf{v}_2 - m\\mathbf{v}_1, \\qquad e = \\frac{(v_B\')_n - (v_A\')_n}{(v_A)_n - (v_B)_n}'
+                    }
+                ],
+                tips: [
+                    'Luôn vẽ sơ đồ vật thể tự do (FBD) và sơ đồ động lực học (MAD) trước khi chiếu phương trình lực.',
+                    'Nếu bài toán hỏi vận tốc theo quãng đường/độ cao mà không hỏi thời gian hoặc gia tốc tức thời, ưu tiên dùng Công - Động năng.',
+                    'Trong va chạm xiên (Oblique Impact), động lượng bảo toàn theo phương tiếp tuyến chung của hai vật (nếu nhẵn) và hệ số phục hồi e chỉ áp dụng theo phương pháp tuyến chung n.'
+                ]
+            },
+            {
+                id: 'ch5',
+                code: 'Chapter 5',
+                title: 'Động học vật rắn chuyển động phẳng',
+                enTitle: 'Plane Kinematics of Rigid Bodies',
+                weight: 25,
+                daysAllocated: 5,
+                color: 'purple',
+                summary: 'Phân tích vận tốc và gia tốc của các điểm trên vật rắn chuyển động song phẳng (kết hợp tịnh tiến và quay quanh trục vuông góc mặt phẳng chuyển động).',
+                formulas: [
+                    {
+                        name: '1. Quay quanh trục cố định (Fixed-Axis Rotation)',
+                        tex: '\\omega = \\dot{\\theta}, \\quad \\alpha = \\dot{\\omega} = \\ddot{\\theta}, \\quad v = r\\omega, \\quad a_t = r\\alpha, \\quad a_n = r\\omega^2 = \\frac{v^2}{r}'
+                    },
+                    {
+                        name: '2. Vận tốc tuyệt đối & Tâm vận tốc tức thời (IC)',
+                        tex: '\\mathbf{v}_B = \\mathbf{v}_A + \\boldsymbol{\omega} \\times \\mathbf{r}_{B/A}, \\qquad v_A = r_{A/IC}\\omega, \\quad v_B = r_{B/IC}\\omega'
+                    },
+                    {
+                        name: '3. Gia tốc tương đối trong chuyển động phẳng',
+                        tex: '\\mathbf{a}_B = \\mathbf{a}_A + (\\mathbf{a}_{B/A})_n + (\\mathbf{a}_{B/A})_t = \\mathbf{a}_A + \\boldsymbol{\alpha} \\times \\mathbf{r}_{B/A} - \\omega^2 \\mathbf{r}_{B/A}'
+                    },
+                    {
+                        name: '4. Bánh xe lăn không trượt trên mặt phẳng (Rolling without Slipping)',
+                        tex: 'x_O = r\\theta, \\quad v_O = r\\omega, \\quad a_O = r\\alpha \\quad (\\text{Tâm IC nằm tại điểm tiếp xúc đất})'
+                    }
+                ],
+                tips: [
+                    'Tâm vận tốc tức thời (IC) là giao điểm của hai đường thẳng vuông góc với vectơ vận tốc tại hai điểm A và B trên cùng vật rắn. Dùng IC giải vận tốc cực nhanh!',
+                    'Lưu ý: Tâm IC chỉ có vận tốc bằng 0 tức thời, KHÔNG có gia tốc bằng 0. Tuyệt đối không dùng IC để tính gia tốc.',
+                    'Khi viết phương trình vectơ gia tốc a_B = a_A + a_{B/A}^n + a_{B/A}^t, luôn nhớ a_{B/A}^n hướng từ B về A và có độ lớn ω²·AB.'
+                ]
+            },
+            {
+                id: 'ch6',
+                code: 'Chapter 6',
+                title: 'Động lực học vật rắn chuyển động phẳng',
+                enTitle: 'Plane Kinetics of Rigid Bodies',
+                weight: 30,
+                daysAllocated: 4,
+                color: 'amber',
+                summary: 'Chuyên đề chiếm trọng số điểm cao nhất: khảo sát chuyển động của vật rắn dưới tác dụng của lực và ngẫu lực, mô men quán tính khối lượng, công năng và động lượng.',
+                formulas: [
+                    {
+                        name: '1. Phương trình vi phân chuyển động phẳng tổng quát',
+                        tex: '\\sum F_x = m\\bar{a}_x, \\quad \\sum F_y = m\\bar{a}_y, \\quad \\sum M_G = \\bar{I}\\alpha \\quad (\\text{hoặc } \\sum M_P = \\bar{I}\\alpha + m\\bar{a}d)'
+                    },
+                    {
+                        name: '2. Mô men quán tính khối lượng cơ bản & Dời trục song song',
+                        tex: '\\bar{I}_{\\text{thanh}} = \\frac{1}{12}mL^2, \\quad \\bar{I}_{\\text{đĩa/trụ}} = \\frac{1}{2}mr^2, \\quad I = \\bar{I} + md^2'
+                    },
+                    {
+                        name: '3. Động năng vật rắn & Định lý Công - Động năng',
+                        tex: 'T = \\frac{1}{2}m\\bar{v}^2 + \\frac{1}{2}\\bar{I}\\omega^2 \\quad (\\text{Quay quanh O cố định: } T = \\frac{1}{2}I_O\\omega^2)'
+                    },
+                    {
+                        name: '4. Xung lượng - Động lượng vật rắn',
+                        tex: '\\int_{t_1}^{t_2} \\sum \\mathbf{F}\\,dt = m\\bar{\\mathbf{v}}_2 - m\\bar{\\mathbf{v}}_1, \\qquad \\int_{t_1}^{t_2} \\sum M_G\\,dt = \\bar{I}\\omega_2 - \\bar{I}\\omega_1'
+                    }
+                ],
+                tips: [
+                    'Với bài toán lăn có ma sát, luôn giả sử lăn không trượt trước (a_G = Rα), giải tìm lực ma sát F_ms và phản lực N, sau đó kiểm tra điều kiện F_ms ≤ μ_s·N.',
+                    'Chọn tâm lấy mô men tại khối tâm G hoặc tại điểm quay cố định O để triệt tiêu các phản lực liên kết chưa biết.',
+                    'Lực ma sát tĩnh tại điểm tiếp xúc của vật lăn không trượt KHÔNG sinh công vì vận tốc tức thời của điểm tiếp xúc bằng 0.'
+                ]
+            }
+        ];
+
+        // ==================== 2. SVG DIAGRAM LIBRARY ====================
+        const DIAGRAMS = {
+            'rectilinear_graph': `
+                <svg viewBox="0 0 360 150" class="w-full h-36 svg-diagram">
+                    <defs>
+                        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+                        </marker>
+                    </defs>
+                    <line x1="40" y1="120" x2="330" y2="120" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+                    <line x1="40" y1="130" x2="40" y2="20" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+                    <path d="M 40 120 Q 120 30, 180 60 T 300 40" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+                    <circle cx="180" cy="60" r="4" fill="#dc2626"/>
+                    <line x1="180" y1="60" x2="180" y2="120" stroke="#94a3b8" stroke-dasharray="4"/>
+                    <text x="325" y="135" font-size="11" fill="#334155" font-weight="bold">s (m)</text>
+                    <text x="15" y="25" font-size="11" fill="#334155" font-weight="bold">a (m/s²)</text>
+                    <text x="172" y="135" font-size="10" fill="#475569">s = 40 m</text>
+                    <text x="188" y="55" font-size="11" fill="#2563eb" font-weight="600">a = 0.04s + 2</text>
+                </svg>`,
+            'nt_projectile': `
+                <svg viewBox="0 0 360 160" class="w-full h-40 svg-diagram">
+                    <defs>
+                        <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+                        </marker>
+                        <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+                        </marker>
+                    </defs>
+                    <line x1="20" y1="135" x2="340" y2="135" stroke="#64748b" stroke-width="2"/>
+                    <path d="M 40 135 Q 170 10, 310 135" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+                    <circle cx="115" cy="75" r="5" fill="#0f172a"/>
+                    <line x1="115" y1="75" x2="175" y2="42" stroke="#2563eb" stroke-width="2" marker-end="url(#arrB)"/>
+                    <text x="178" y="42" font-size="11" fill="#2563eb" font-weight="bold">v</text>
+                    <line x1="115" y1="75" x2="115" y2="122" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR)"/>
+                    <text x="120" y="122" font-size="11" fill="#dc2626" font-weight="bold">g</text>
+                    <line x1="115" y1="75" x2="175" y2="75" stroke="#94a3b8" stroke-width="1"/>
+                    <text x="150" y="70" font-size="10" fill="#475569">θ = 30°</text>
+                    <text x="45" y="125" font-size="10" fill="#475569">v₀ = 50 m/s</text>
+                </svg>`,
+            'pulley_system': `
+                <svg viewBox="0 0 360 170" class="w-full h-44 svg-diagram">
+                    <rect x="60" y="10" width="240" height="10" fill="#475569"/>
+                    <circle cx="140" cy="40" r="14" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+                    <line x1="140" y1="20" x2="140" y2="40" stroke="#334155" stroke-width="2"/>
+                    <circle cx="210" cy="95" r="14" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+                    <line x1="126" y1="40" x2="126" y2="115" stroke="#0f172a" stroke-width="1.5"/>
+                    <line x1="154" y1="40" x2="196" y2="95" stroke="#0f172a" stroke-width="1.5"/>
+                    <line x1="224" y1="95" x2="224" y2="20" stroke="#0f172a" stroke-width="1.5"/>
+                    <rect x="110" y="115" width="32" height="28" rx="4" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+                    <text x="121" y="133" font-size="12" fill="white" font-weight="bold">A</text>
+                    <line x1="210" y1="109" x2="210" y2="125" stroke="#0f172a" stroke-width="1.5"/>
+                    <rect x="192" y="125" width="36" height="30" rx="4" fill="#10b981" stroke="#047857" stroke-width="1.5"/>
+                    <text x="205" y="144" font-size="12" fill="white" font-weight="bold">B</text>
+                    <text x="245" y="70" font-size="11" fill="#334155">v_A = 2 m/s ↓</text>
+                </svg>`,
+            'polar_arm': `
+                <svg viewBox="0 0 360 160" class="w-full h-40 svg-diagram">
+                    <circle cx="80" cy="120" r="6" fill="#0f172a"/>
+                    <text x="65" y="135" font-size="11" font-weight="bold">O</text>
+                    <line x1="80" y1="120" x2="270" y2="40" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+                    <rect x="175" y="68" width="24" height="16" rx="3" transform="rotate(-22.8 187 76)" fill="#2563eb"/>
+                    <text x="182" y="60" font-size="11" fill="#2563eb" font-weight="bold">P (r, θ)</text>
+                    <line x1="80" y1="120" x2="220" y2="120" stroke="#94a3b8" stroke-dasharray="4"/>
+                    <path d="M 130 120 A 50 50 0 0 0 122 102" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+                    <text x="138" y="114" font-size="11" fill="#dc2626" font-weight="bold">θ</text>
+                </svg>`,
+            'inclined_block': `
+                <svg viewBox="0 0 360 160" class="w-full h-40 svg-diagram">
+                    <polygon points="40,135 310,135 310,45" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+                    <g transform="translate(185, 86) rotate(-18.4)">
+                        <rect x="-22" y="-24" width="44" height="24" rx="3" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+                        <text x="-6" y="-8" font-size="11" fill="white" font-weight="bold">m</text>
+                        <line x1="22" y1="-12" x2="65" y2="-12" stroke="#dc2626" stroke-width="2"/>
+                        <polygon points="65,-12 58,-15 58,-9" fill="#dc2626"/>
+                        <text x="68" y="-8" font-size="11" fill="#dc2626" font-weight="bold">P</text>
+                    </g>
+                    <text x="95" y="128" font-size="11" fill="#334155">θ = 20°</text>
+                    <text x="210" y="125" font-size="10" fill="#475569">μ_k = 0.25</text>
+                </svg>`,
+            'spring_collar': `
+                <svg viewBox="0 0 360 160" class="w-full h-40 svg-diagram">
+                    <line x1="220" y1="20" x2="220" y2="145" stroke="#475569" stroke-width="4"/>
+                    <circle cx="100" cy="80" r="5" fill="#0f172a"/>
+                    <text x="85" y="84" font-size="11" font-weight="bold">O</text>
+                    <path d="M 100 80 L 120 75 L 130 85 L 145 70 L 160 80 L 175 65 L 190 75 L 220 55" fill="none" stroke="#2563eb" stroke-width="2"/>
+                    <rect x="210" y="45" width="20" height="22" rx="3" fill="#10b981" stroke="#047857" stroke-width="1.5"/>
+                    <text x="236" y="60" font-size="11" fill="#047857" font-weight="bold">A (m = 2 kg)</text>
+                    <line x1="100" y1="80" x2="220" y2="80" stroke="#94a3b8" stroke-dasharray="4"/>
+                    <text x="145" y="95" font-size="10" fill="#475569">b = 0.4 m</text>
+                </svg>`,
+            'impact_spheres': `
+                <svg viewBox="0 0 360 150" class="w-full h-36 svg-diagram">
+                    <line x1="20" y1="75" x2="340" y2="75" stroke="#cbd5e1" stroke-dasharray="5,3"/>
+                    <circle cx="120" cy="75" r="24" fill="#3b82f6" fill-opacity="0.85" stroke="#1d4ed8" stroke-width="2"/>
+                    <text x="115" y="79" font-size="12" fill="white" font-weight="bold">A</text>
+                    <line x1="148" y1="75" x2="188" y2="75" stroke="#2563eb" stroke-width="2"/>
+                    <polygon points="188,75 181,71 181,79" fill="#2563eb"/>
+                    <text x="148" y="65" font-size="10" fill="#2563eb" font-weight="bold">v_A = 6 m/s</text>
+                    <circle cx="240" cy="75" r="24" fill="#f59e0b" fill-opacity="0.85" stroke="#b45309" stroke-width="2"/>
+                    <text x="235" y="79" font-size="12" fill="white" font-weight="bold">B</text>
+                    <line x1="212" y1="75" x2="182" y2="75" stroke="#b45309" stroke-width="2"/>
+                    <polygon points="182,75 189,71 189,79" fill="#b45309"/>
+                    <text x="205" y="115" font-size="10" fill="#b45309" font-weight="bold">v_B = 2 m/s ←</text>
+                </svg>`,
+            'crank_slider': `
+                <svg viewBox="0 0 360 160" class="w-full h-40 svg-diagram">
+                    <circle cx="75" cy="110" r="6" fill="#0f172a"/>
+                    <text x="60" y="128" font-size="11" font-weight="bold">O</text>
+                    <line x1="40" y1="122" x2="330" y2="122" stroke="#64748b" stroke-width="2"/>
+                    <line x1="75" y1="110" x2="125" y2="50" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="125" y1="50" x2="275" y2="110" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="125" cy="50" r="4.5" fill="#dc2626"/>
+                    <text x="118" y="40" font-size="11" fill="#dc2626" font-weight="bold">A</text>
+                    <rect x="260" y="98" width="32" height="22" rx="3" fill="#10b981" stroke="#047857" stroke-width="1.5"/>
+                    <text x="271" y="113" font-size="11" fill="white" font-weight="bold">B</text>
+                    <text x="55" y="75" font-size="10" fill="#2563eb" font-weight="bold">ω_OA = 10 rad/s</text>
+                </svg>`,
+            'ladder_wall': `
+                <svg viewBox="0 0 360 160" class="w-full h-40 svg-diagram">
+                    <polyline points="90,20 90,135 310,135" fill="none" stroke="#334155" stroke-width="3"/>
+                    <line x1="90" y1="45" x2="230" y2="135" stroke="#d97706" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="90" cy="45" r="4" fill="#0f172a"/>
+                    <circle cx="230" cy="135" r="4" fill="#0f172a"/>
+                    <text x="72" y="48" font-size="11" font-weight="bold">A</text>
+                    <text x="234" y="128" font-size="11" font-weight="bold">B</text>
+                    <line x1="230" y1="135" x2="280" y2="135" stroke="#2563eb" stroke-width="2"/>
+                    <polygon points="280,135 273,131 273,139" fill="#2563eb"/>
+                    <text x="260" y="125" font-size="10" fill="#2563eb" font-weight="bold">v_B = 3 m/s</text>
+                    <text x="175" y="128" font-size="10" fill="#475569">θ = 35°</text>
+                </svg>`,
+            'rolling_wheel': `
+                <svg viewBox="0 0 360 160" class="w-full h-40 svg-diagram">
+                    <line x1="30" y1="130" x2="330" y2="130" stroke="#475569" stroke-width="2.5"/>
+                    <circle cx="160" cy="85" r="45" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5"/>
+                    <circle cx="160" cy="85" r="22" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+                    <circle cx="160" cy="85" r="4" fill="#0f172a"/>
+                    <text x="148" y="78" font-size="11" font-weight="bold">G</text>
+                    <line x1="160" y1="63" x2="255" y2="63" stroke="#dc2626" stroke-width="2.5"/>
+                    <polygon points="255,63 247,59 247,67" fill="#dc2626"/>
+                    <text x="260" y="67" font-size="11" fill="#dc2626" font-weight="bold">P = 120 N</text>
+                    <circle cx="160" cy="130" r="3.5" fill="#2563eb"/>
+                    <text x="155" y="145" font-size="10" fill="#2563eb" font-weight="bold">C (IC)</text>
+                </svg>`,
+            'slender_bar_release': `
+                <svg viewBox="0 0 360 160" class="w-full h-40 svg-diagram">
+                    <rect x="65" y="35" width="30" height="12" fill="#475569"/>
+                    <circle cx="80" cy="47" r="5" fill="#0f172a"/>
+                    <text x="64" y="52" font-size="11" font-weight="bold">O</text>
+                    <rect x="80" y="42" width="190" height="10" rx="2" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+                    <circle cx="175" cy="47" r="3.5" fill="#fef08a"/>
+                    <text x="170" y="36" font-size="11" font-weight="bold">G</text>
+                    <line x1="175" y1="47" x2="175" y2="105" stroke="#dc2626" stroke-width="2"/>
+                    <polygon points="175,105 171,98 179,98" fill="#dc2626"/>
+                    <text x="182" y="95" font-size="11" fill="#dc2626" font-weight="bold">mg</text>
+                    <text x="145" y="130" font-size="10" fill="#475569">L = 1.2 m, m = 6 kg</text>
+                </svg>`,
+            'relative_ships': `
+                <svg viewBox="0 0 360 160" class="w-full h-40 svg-diagram">
+                    <line x1="30" y1="125" x2="320" y2="125" stroke="#cbd5e1" stroke-dasharray="4"/>
+                    <line x1="70" y1="20" x2="70" y2="145" stroke="#cbd5e1" stroke-dasharray="4"/>
+                    <circle cx="70" cy="125" r="5" fill="#0f172a"/>
+                    <line x1="70" y1="125" x2="170" y2="125" stroke="#10b981" stroke-width="2.5"/>
+                    <polygon points="170,125 162,121 162,129" fill="#10b981"/>
+                    <text x="115" y="140" font-size="11" fill="#047857" font-weight="bold">v_B = 18 km/h (Đông)</text>
+                    <line x1="70" y1="125" x2="155" y2="45" stroke="#2563eb" stroke-width="2.5"/>
+                    <polygon points="155,45 146,48 152,54" fill="#2563eb"/>
+                    <text x="162" y="48" font-size="11" fill="#1d4ed8" font-weight="bold">v_A = 24 km/h (45°)</text>
+                    <line x1="170" y1="125" x2="155" y2="45" stroke="#dc2626" stroke-width="2" stroke-dasharray="4"/>
+                    <text x="172" y="88" font-size="11" fill="#dc2626" font-weight="bold">v_A/B</text>
+                </svg>`,
+            'curved_track_car': `
+                <svg viewBox="0 0 360 160" class="w-full h-40 svg-diagram">
+                    <path d="M 50 130 A 140 140 0 0 1 300 45" fill="none" stroke="#94a3b8" stroke-width="14" stroke-linecap="round"/>
+                    <path d="M 50 130 A 140 140 0 0 1 300 45" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="6,6"/>
+                    <circle cx="165" cy="76" r="7" fill="#2563eb"/>
+                    <line x1="165" y1="76" x2="225" y2="54" stroke="#10b981" stroke-width="2"/>
+                    <polygon points="225,54 216,53 219,60" fill="#10b981"/>
+                    <text x="228" y="54" font-size="11" fill="#047857" font-weight="bold">a_t</text>
+                    <line x1="165" y1="76" x2="188" y2="132" stroke="#dc2626" stroke-width="2"/>
+                    <polygon points="188,132 181,126 189,123" fill="#dc2626"/>
+                    <text x="194" y="132" font-size="11" fill="#dc2626" font-weight="bold">a_n = v²/ρ</text>
+                    <text x="65" y="45" font-size="11" fill="#334155" font-weight="bold">ρ = 150 m</text>
+                </svg>`,
+            'two_blocks_pulley': `
+                <svg viewBox="0 0 360 160" class="w-full h-40 svg-diagram">
+                    <rect x="40" y="75" width="190" height="65" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+                    <circle cx="235" cy="70" r="12" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+                    <rect x="95" y="47" width="44" height="28" rx="3" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+                    <text x="112" y="65" font-size="11" fill="white" font-weight="bold">A</text>
+                    <line x1="139" y1="58" x2="235" y2="58" stroke="#0f172a" stroke-width="1.5"/>
+                    <line x1="247" y1="70" x2="247" y2="115" stroke="#0f172a" stroke-width="1.5"/>
+                    <rect x="231" y="115" width="32" height="28" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+                    <text x="242" y="133" font-size="11" fill="white" font-weight="bold">B</text>
+                    <text x="55" y="100" font-size="10" fill="#475569">m_A = 15 kg, μ_k = 0.2</text>
+                    <text x="270" y="133" font-size="10" fill="#b45309" font-weight="bold">m_B = 10 kg</text>
+                </svg>`,
+            'vertical_loop': `
+                <svg viewBox="0 0 360 160" class="w-full h-40 svg-diagram">
+                    <circle cx="180" cy="80" r="56" fill="none" stroke="#64748b" stroke-width="3"/>
+                    <circle cx="180" cy="80" r="3" fill="#0f172a"/>
+                    <text x="168" y="84" font-size="10" font-weight="bold">O</text>
+                    <circle cx="180" cy="24" r="6" fill="#dc2626"/>
+                    <text x="190" y="22" font-size="11" fill="#dc2626" font-weight="bold">A (Đỉnh)</text>
+                    <circle cx="180" cy="136" r="6" fill="#2563eb"/>
+                    <text x="190" y="148" font-size="11" fill="#2563eb" font-weight="bold">B (Đáy)</text>
+                    <line x1="180" y1="80" x2="225" y2="48" stroke="#94a3b8" stroke-dasharray="3"/>
+                    <text x="205" y="72" font-size="10" fill="#475569">R = 1.5 m</text>
+                </svg>`,
+            'gear_rack': `
+                <svg viewBox="0 0 360 160" class="w-full h-40 svg-diagram">
+                    <rect x="60" y="28" width="240" height="12" fill="#475569"/>
+                    <line x1="60" y1="40" x2="300" y2="40" stroke="#0f172a" stroke-width="2" stroke-dasharray="4,3"/>
+                    <rect x="60" y="120" width="240" height="12" fill="#475569"/>
+                    <line x1="60" y1="120" x2="300" y2="120" stroke="#0f172a" stroke-width="2" stroke-dasharray="4,3"/>
+                    <circle cx="180" cy="80" r="40" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5"/>
+                    <circle cx="180" cy="80" r="4" fill="#0f172a"/>
+                    <line x1="220" y1="22" x2="280" y2="22" stroke="#2563eb" stroke-width="2"/>
+                    <polygon points="280,22 273,18 273,26" fill="#2563eb"/>
+                    <text x="215" y="16" font-size="10" fill="#2563eb" font-weight="bold">v_1 = 3 m/s →</text>
+                    <line x1="140" y1="142" x2="80" y2="142" stroke="#dc2626" stroke-width="2"/>
+                    <polygon points="80,142 87,138 87,146" fill="#dc2626"/>
+                    <text x="85" y="155" font-size="10" fill="#dc2626" font-weight="bold">← v_2 = 1 m/s</text>
+                </svg>`,
+            'spool_cord': `
+                <svg viewBox="0 0 360 160" class="w-full h-40 svg-diagram">
+                    <line x1="30" y1="130" x2="330" y2="130" stroke="#475569" stroke-width="2.5"/>
+                    <circle cx="160" cy="85" r="45" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5"/>
+                    <circle cx="160" cy="85" r="20" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+                    <circle cx="160" cy="85" r="3.5" fill="#0f172a"/>
+                    <line x1="160" y1="105" x2="265" y2="105" stroke="#dc2626" stroke-width="2.5"/>
+                    <polygon points="265,105 257,101 257,109" fill="#dc2626"/>
+                    <text x="270" y="109" font-size="11" fill="#dc2626" font-weight="bold">T = 80 N</text>
+                    <text x="70" y="45" font-size="10" fill="#334155">R = 0.3 m, r = 0.15 m</text>
+                </svg>`,
+            'incline_cylinder': `
+                <svg viewBox="0 0 360 160" class="w-full h-40 svg-diagram">
+                    <polygon points="50,135 310,135 310,45" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+                    <circle cx="205" cy="56" r="24" fill="#3b82f6" fill-opacity="0.85" stroke="#1d4ed8" stroke-width="2"/>
+                    <circle cx="205" cy="56" r="3" fill="white"/>
+                    <text x="195" y="48" font-size="10" fill="white" font-weight="bold">G</text>
+                    <text x="105" y="128" font-size="11" fill="#334155" font-weight="bold">θ = 25°</text>
+                    <text x="225" y="125" font-size="10" fill="#475569">Lăn không trượt</text>
+                </svg>`
+        };
+
+        // ==================== 3. PROBLEM BANK (32 PROBLEMS - MERIAM & KRAIGE) ====================
+        const PROBLEMS = [
+            // CHAPTER 2: Kinematics of Particles (8 problems)
+            {
+                id: 'MK-2/24',
+                chapter: 'ch2',
+                difficulty: 'basic',
+                title: 'Chuyển động thẳng với gia tốc phụ thuộc vị trí a(s)',
+                source: 'Meriam & Kraige - Problem 2/24',
+                diagram: 'rectilinear_graph',
+                statementEn: 'A particle moves along a straight line with an acceleration a = 0.04s + 2 (m/s²), where s is in meters. If v = 3 m/s when s = 0, determine the velocity of the particle when s = 40 m.',
+                statementVi: 'Một chất điểm chuyển động thẳng với gia tốc a = 0.04s + 2 (m/s²), trong đó s tính bằng mét. Biết tại s = 0 thì vận tốc v = 3 m/s. Hãy xác định vận tốc của chất điểm tại vị trí s = 40 m.',
+                steps: [
+                    'Áp dụng công thức vi phân liên hệ gia tốc, vận tốc và quãng đường: $v\\,dv = a\\,ds$.',
+                    'Thay $a = 0.04s + 2$ và lấy tích phân hai vế từ trạng thái đầu $(s_0 = 0, v_0 = 3)$ đến $(s = 40, v)$: $$\\int_{3}^{v} v\\,dv = \\int_{0}^{40} (0.04s + 2)\\,ds$$',
+                    'Tính tích phân: $$\\frac{v^2 - 3^2}{2} = \\left[0.02s^2 + 2s\\right]_0^{40} = 0.02(1600) + 80 = 32 + 80 = 112$$',
+                    'Suy ra: $v^2 - 9 = 224 \\implies v^2 = 233 \\implies v = 15.26\\text{ m/s}$.'
+                ],
+                answer: 'v = 15.26 m/s'
+            },
+            {
+                id: 'MK-2/39',
+                chapter: 'ch2',
+                difficulty: 'basic',
+                title: 'Chuyển động thẳng với lực cản phụ thuộc vận tốc a(v)',
+                source: 'Meriam & Kraige - Problem 2/39',
+                diagram: 'rectilinear_graph',
+                statementEn: 'A small projectile is fired vertically downward into a fluid medium with an initial velocity of 60 m/s. Due to the drag resistance of the fluid the projectile experiences a deceleration of a = -0.4v³ (m/s²), where v is in m/s. Determine the projectile’s velocity 4 s after it is fired.',
+                statementVi: 'Một vật nhỏ được bắn thẳng đứng xuống dưới vào môi trường chất lỏng với vận tốc ban đầu 60 m/s. Do lực cản của chất lỏng, vật chịu gia tốc chậm dần a = -0.4v³ (m/s²). Xác định vận tốc của vật sau 4 giây kể từ lúc bắn.',
+                steps: [
+                    'Sử dụng định nghĩa gia tốc theo thời gian: $a = \\frac{dv}{dt} = -0.4v^3$.',
+                    'Tách biến và lấy tích phân từ $t = 0\\ (v_0 = 60)$ đến $t = 4\\ (v)$: $$\\int_{60}^{v} v^{-3}\\,dv = \\int_{0}^{4} -0.4\\,dt$$',
+                    'Tính nguyên hàm hai vế: $$\\left[-\\frac{1}{2v^2}\\right]_{60}^{v} = -0.4(4) \\implies -\\frac{1}{2v^2} + \\frac{1}{2(60^2)} = -1.6$$',
+                    'Suy ra: $\\frac{1}{2v^2} = 1.6 + \\frac{1}{7200} = 1.60014 \\implies v^2 = 0.3125 \\implies v = 0.559\\text{ m/s}$.'
+                ],
+                answer: 'v = 0.559 m/s'
+            },
+            {
+                id: 'MK-2/68',
+                chapter: 'ch2',
+                difficulty: 'medium',
+                title: 'Bán kính cong quỹ đạo trong hệ tọa độ tiếp tuyến - pháp tuyến (n-t)',
+                source: 'Meriam & Kraige - Problem 2/68',
+                diagram: 'nt_projectile',
+                statementEn: 'A projectile is launched with an initial speed v₀ = 50 m/s at an angle θ₀ = 60° with the horizontal. Determine the radius of curvature ρ of its trajectory when the velocity vector makes an angle θ = 30° with the horizontal.',
+                statementVi: 'Một vật được ném xiên với vận tốc ban đầu v₀ = 50 m/s hợp với phương ngang một góc θ₀ = 60°. Xác định bán kính cong ρ của quỹ đạo tại thời điểm vectơ vận tốc hợp với phương ngang một góc θ = 30°.',
+                steps: [
+                    'Thành phần vận tốc theo phương ngang không đổi: $v_x = v_0 \\cos 60^\\circ = 50 \\times 0.5 = 25\\text{ m/s}$.',
+                    'Tại vị trí góc nghiêng $\\theta = 30^\\circ$, độ lớn vận tốc là: $v = \\frac{v_x}{\\cos 30^\\circ} = \\frac{25}{\\sqrt{3}/2} = 28.87\\text{ m/s}$.',
+                    'Chiếu gia tốc trọng trường $g = 9.81\\text{ m/s}^2$ lên phương pháp tuyến $n$ (vuông góc với $v$): $a_n = g \\cos 30^\\circ = 9.81 \\times 0.866 = 8.496\\text{ m/s}^2$.',
+                    'Áp dụng công thức $a_n = \\frac{v^2}{\\rho} \\implies \\rho = \\frac{v^2}{a_n} = \\frac{28.87^2}{8.496} = 98.1\\text{ m}$.'
+                ],
+                answer: 'ρ = 98.1 m'
+            },
+            {
+                id: 'MK-2/81',
+                chapter: 'ch2',
+                difficulty: 'basic',
+                title: 'Gia tốc toàn phần của ô tô tăng tốc trên đường cong tròn',
+                source: 'Meriam & Kraige - Problem 2/81',
+                diagram: 'curved_track_car',
+                statementEn: 'A car enters a curved road of radius ρ = 150 m with a speed of 54 km/h and increases its speed at a constant rate of 1.2 m/s². Determine the magnitude of the total acceleration of the car 5 seconds after entering the curve.',
+                statementVi: 'Một ô tô đi vào đoạn đường cong bán kính ρ = 150 m với vận tốc 54 km/h và tăng tốc đều với gia tốc tiếp tuyến a_t = 1.2 m/s². Tính độ lớn gia tốc toàn phần của xe sau 5 giây kể từ khi vào cua.',
+                steps: [
+                    'Đổi đơn vị vận tốc ban đầu: $v_0 = 54\\text{ km/h} = \\frac{54}{3.6} = 15\\text{ m/s}$.',
+                    'Vận tốc của xe sau $t = 5\\text{ s}$: $v = v_0 + a_t t = 15 + 1.2(5) = 21\\text{ m/s}$.',
+                    'Gia tốc pháp tuyến hướng vào tâm cong: $a_n = \\frac{v^2}{\\rho} = \\frac{21^2}{150} = \\frac{441}{150} = 2.94\\text{ m/s}^2$.',
+                    'Độ lớn gia tốc toàn phần: $a = \\sqrt{a_t^2 + a_n^2} = \\sqrt{1.2^2 + 2.94^2} = \\sqrt{1.44 + 8.6436} = 3.18\\text{ m/s}^2$.'
+                ],
+                answer: 'a = 3.18 m/s²'
+            },
+            {
+                id: 'MK-2/112',
+                chapter: 'ch2',
+                difficulty: 'medium',
+                title: 'Gia tốc trong hệ tọa độ cực (Polar Coordinates r-θ)',
+                source: 'Meriam & Kraige - Problem 2/112',
+                diagram: 'polar_arm',
+                statementEn: 'The slotted arm rotates in a horizontal plane with a constant angular velocity θ̇ = 4 rad/s. Simultaneously, the pin P slides along the slot with r = 0.2 + 0.1t² (m). Determine the magnitude of the acceleration of pin P at t = 2 s.',
+                statementVi: 'Cần có rãnh quay trong mặt phẳng ngang với vận tốc góc không đổi θ̇ = 4 rad/s. Đồng thời, chốt P trượt dọc theo rãnh theo quy luật r = 0.2 + 0.1t² (m). Tính độ lớn gia tốc của chốt P tại thời điểm t = 2 s.',
+                steps: [
+                    'Tính các đạo hàm của $r$ tại $t = 2\\text{ s}$: $r = 0.2 + 0.1(4) = 0.6\\text{ m}$; $\\dot{r} = 0.2t = 0.4\\text{ m/s}$; $\\ddot{r} = 0.2\\text{ m/s}^2$.',
+                    'Vận tốc góc không đổi nên: $\\dot{\\theta} = 4\\text{ rad/s}$ và $\\ddot{\\theta} = 0$.',
+                    'Thành phần gia tốc hướng tâm: $a_r = \\ddot{r} - r\\dot{\\theta}^2 = 0.2 - 0.6(4^2) = 0.2 - 9.6 = -9.4\\text{ m/s}^2$.',
+                    'Thành phần gia tốc ngang (Coriolis): $a_\\theta = r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta} = 0 + 2(0.4)(4) = 3.2\\text{ m/s}^2$.',
+                    'Độ lớn gia tốc toàn phần: $a = \\sqrt{a_r^2 + a_\\theta^2} = \\sqrt{(-9.4)^2 + 3.2^2} = 9.93\\text{ m/s}^2$.'
+                ],
+                answer: 'a = 9.93 m/s²'
+            },
+            {
+                id: 'MK-2/129',
+                chapter: 'ch2',
+                difficulty: 'hard',
+                title: 'Chuyển động tọa độ cực của cam quay đẩy chốt dẫn hướng',
+                source: 'Meriam & Kraige - Problem 2/129',
+                diagram: 'polar_arm',
+                statementEn: 'A grooved cam rotates about fixed pivot O with constant angular velocity θ̇ = 3 rad/s. A pin P is constrained to move in the cam slot defined by r = 0.3 - 0.1 cos θ (m). Determine the radial and transverse components of velocity and acceleration of P when θ = 60°.',
+                statementVi: 'Một đĩa cam có rãnh quay quanh trục cố định O với vận tốc góc không đổi θ̇ = 3 rad/s. Chốt P trượt trong rãnh cam có phương trình r = 0.3 - 0.1 cos θ (m). Tìm các thành phần vận tốc và gia tốc cực (v_r, v_θ, a_r, a_θ) tại góc θ = 60°.',
+                steps: [
+                    'Áp dụng quy tắc đạo hàm hàm hợp theo thời gian: $\\dot{r} = \\frac{dr}{d\\theta}\\dot{\\theta} = (0.1\\sin\\theta)\\dot{\\theta}$ và $\\ddot{r} = (0.1\\cos\\theta)\\dot{\\theta}^2 + (0.1\\sin\\theta)\\ddot{\\theta}$.',
+                    'Tại $\\theta = 60^\\circ$ với $\\dot{\\theta} = 3\\text{ rad/s}, \\ddot{\\theta} = 0$: $r = 0.3 - 0.1(0.5) = 0.25\\text{ m}$; $\\dot{r} = 0.1(\\sin 60^\\circ)(3) = 0.2598\\text{ m/s}$; $\\ddot{r} = 0.1(0.5)(3^2) = 0.45\\text{ m/s}^2$.',
+                    'Vận tốc: $v_r = \\dot{r} = 0.260\\text{ m/s}$; $v_\\theta = r\\dot{\\theta} = 0.25(3) = 0.750\\text{ m/s}$.',
+                    'Gia tốc: $a_r = \\ddot{r} - r\\dot{\\theta}^2 = 0.45 - 0.25(9) = -1.80\\text{ m/s}^2$; $a_\\theta = r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta} = 0 + 2(0.2598)(3) = 1.56\\text{ m/s}^2$.'
+                ],
+                answer: 'v_r = 0.26 m/s, v_θ = 0.75 m/s | a_r = -1.80 m/s², a_θ = 1.56 m/s²'
+            },
+            {
+                id: 'MK-2/154',
+                chapter: 'ch2',
+                difficulty: 'medium',
+                title: 'Vận tốc tương đối giữa hai tàu thủy (Relative Motion)',
+                source: 'Meriam & Kraige - Problem 2/154',
+                diagram: 'relative_ships',
+                statementEn: 'Ship A is steaming northeast (45° north of east) at 24 km/h, while ship B is steaming due east at 18 km/h. Determine the magnitude and direction of the velocity of ship A relative to ship B.',
+                statementVi: 'Tàu A chạy theo hướng Đông Bắc (hợp với hướng Đông một góc 45°) với tốc độ 24 km/h, trong khi tàu B chạy thẳng về hướng Đông với tốc độ 18 km/h. Xác định độ lớn và hướng vận tốc của tàu A đối với tàu B.',
+                steps: [
+                    'Chọn hệ trục tọa độ $x$ hướng Đông, $y$ hướng Bắc.',
+                    'Biểu diễn các vectơ vận tốc: $\\mathbf{v}_A = 24\\cos 45^\\circ\\mathbf{i} + 24\\sin 45^\\circ\\mathbf{j} = 16.97\\mathbf{i} + 16.97\\mathbf{j}\\text{ (km/h)}$ và $\\mathbf{v}_B = 18\\mathbf{i}\\text{ (km/h)}$.',
+                    'Áp dụng công thức vận tốc tương đối: $\\mathbf{v}_{A/B} = \\mathbf{v}_A - \\mathbf{v}_B = (16.97 - 18)\\mathbf{i} + 16.97\\mathbf{j} = -1.03\\mathbf{i} + 16.97\\mathbf{j}\\text{ (km/h)}$.',
+                    'Độ lớn: $v_{A/B} = \\sqrt{(-1.03)^2 + 16.97^2} = 17.0\\text{ km/h}$. Hướng lệch Tây so với phương Bắc một góc $\\theta = \\arctan\\left(\\frac{1.03}{16.97}\\right) = 3.47^\\circ$ (N 3.47° W).'
+                ],
+                answer: 'v_A/B = 17.0 km/h (hướng N 3.47° W)'
+            },
+            {
+                id: 'MK-2/185',
+                chapter: 'ch2',
+                difficulty: 'hard',
+                title: 'Chuyển động phụ thuộc của hệ ròng rọc (Dependent Motion)',
+                source: 'Meriam & Kraige - Problem 2/185',
+                diagram: 'pulley_system',
+                statementEn: 'In the pulley system shown, block A is moving downward with a constant velocity v_A = 2 m/s. Determine the velocity of block B.',
+                statementVi: 'Trong hệ thống ròng rọc như hình vẽ, vật A đang đi xuống với vận tốc không đổi v_A = 2 m/s. Hãy xác định vận tốc của vật B.',
+                steps: [
+                    'Chọn gốc tọa độ tại trần cố định, chiều dương hướng xuống dưới. Gọi $y_A$ và $y_B$ lần lượt là vị trí của vật A và ròng rọc động D gắn với B.',
+                    'Tổng chiều dài sợi dây không đổi (bỏ qua các đoạn cong trên ròng rọc): $y_A + 2y_B = L = \\text{const}$.',
+                    'Đạo hàm phương trình theo thời gian $t$: $v_A + 2v_B = 0 \\implies v_B = -\\frac{v_A}{2}$.',
+                    'Với $v_A = +2\\text{ m/s}$ (hướng xuống), ta được $v_B = -1\\text{ m/s}$ (vật B đi lên với tốc độ $1\\text{ m/s}$).'
+                ],
+                answer: 'v_B = 1 m/s (hướng lên)'
+            },
+
+            // CHAPTER 3: Kinetics of Particles (8 problems)
+            {
+                id: 'MK-3/18',
+                chapter: 'ch3',
+                difficulty: 'basic',
+                title: 'Định luật II Newton trên mặt phẳng nghiêng có ma sát',
+                source: 'Meriam & Kraige - Problem 3/18',
+                diagram: 'inclined_block',
+                statementEn: 'A 10-kg block is pushed up a 20° incline by a force P = 90 N parallel to the incline. If the coefficient of kinetic friction is μ_k = 0.25, determine the acceleration of the block.',
+                statementVi: 'Một vật nặng 10 kg được đẩy lên mặt phẳng nghiêng góc 20° bởi lực P = 90 N song song với mặt nghiêng. Biết hệ số ma sát trượt μ_k = 0.25, hãy tìm gia tốc của vật.',
+                steps: [
+                    'Chọn trục $x$ hướng lên dọc theo mặt nghiêng, trục $y$ vuông góc hướng lên.',
+                    'Chiếu phương trình cân bằng theo phương $y$ ($a_y = 0$): $N - mg\\cos 20^\\circ = 0 \\implies N = 10(9.81)\\cos 20^\\circ = 92.18\\text{ N}$.',
+                    'Lực ma sát trượt hướng xuống dọc mặt nghiêng: $F_k = \\mu_k N = 0.25 \\times 92.18 = 23.05\\text{ N}$.',
+                    'Áp dụng Định luật II Newton theo phương $x$: $P - mg\\sin 20^\\circ - F_k = ma_x \\implies 90 - 10(9.81)\\sin 20^\\circ - 23.05 = 10a_x$.',
+                    'Giải ra: $90 - 33.55 - 23.05 = 10a_x \\implies a_x = 3.34\\text{ m/s}^2$.'
+                ],
+                answer: 'a = 3.34 m/s²'
+            },
+            {
+                id: 'MK-3/34',
+                chapter: 'ch3',
+                difficulty: 'medium',
+                title: 'Hệ hai vật nối dây qua ròng rọc (Connected Particles)',
+                source: 'Meriam & Kraige - Problem 3/34',
+                diagram: 'two_blocks_pulley',
+                statementEn: 'Block A of mass m_A = 15 kg rests on a horizontal table with coefficient of kinetic friction μ_k = 0.20 and is connected by a light inextensible cord passing over a smooth pulley to block B of mass m_B = 10 kg. Determine the acceleration of the system and the tension T in the cord.',
+                statementVi: 'Vật A khối lượng m_A = 15 kg đặt trên bàn ngang có hệ số ma sát trượt μ_k = 0.20, nối qua một ròng rọc nhẹ nhẵn với vật B treo thẳng đứng có khối lượng m_B = 10 kg. Tìm gia tốc của hệ và lực căng dây T.',
+                steps: [
+                    'Tách vật A: $N_A = m_A g = 15(9.81) = 147.15\\text{ N}$; lực ma sát $F_k = \\mu_k N_A = 0.20(147.15) = 29.43\\text{ N}$. Phương trình chuyển động: $T - F_k = m_A a \\implies T - 29.43 = 15a$ (1).',
+                    'Tách vật B (chọn chiều dương hướng xuống): $m_B g - T = m_B a \\implies 10(9.81) - T = 10a \\implies 98.1 - T = 10a$ (2).',
+                    'Cộng vế theo vế (1) và (2): $98.1 - 29.43 = 25a \\implies 68.67 = 25a \\implies a = 2.75\\text{ m/s}^2$.',
+                    'Thay $a = 2.75\\text{ m/s}^2$ vào (1): $T = 29.43 + 15(2.75) = 70.6\\text{ N}$.'
+                ],
+                answer: 'a = 2.75 m/s², T = 70.6 N'
+            },
+            {
+                id: 'MK-3/64',
+                chapter: 'ch3',
+                difficulty: 'hard',
+                title: 'Chuyển động tròn trên mặt nón / Con lắc nón (Conical Pendulum)',
+                source: 'Meriam & Kraige - Problem 3/64',
+                diagram: 'spring_collar',
+                statementEn: 'A small sphere of mass m = 0.5 kg is attached to a cord of length L = 0.8 m and whirled in a horizontal circle with constant speed. If the cord makes an angle θ = 30° with the vertical, determine the tension T in the cord and the speed v of the sphere.',
+                statementVi: 'Một quả cầu nhỏ khối lượng m = 0.5 kg được buộc vào sợi dây dài L = 0.8 m và quay tròn đều trong mặt phẳng ngang. Biết dây hợp với phương thẳng đứng góc θ = 30°, tính lực căng dây T và tốc độ v của quả cầu.',
+                steps: [
+                    'Bán kính quỹ đạo tròn ngang là: $r = L \\sin 30^\\circ = 0.8 \\times 0.5 = 0.4\\text{ m}$.',
+                    'Chiếu phương trình lực theo phương thẳng đứng ($a_y = 0$): $T \\cos 30^\\circ - mg = 0 \\implies T = \\frac{0.5 \\times 9.81}{\\cos 30^\\circ} = 5.66\\text{ N}$.',
+                    'Chiếu theo phương hướng tâm $n$: $T \\sin 30^\\circ = m\\frac{v^2}{r} \\implies 5.66 \\times 0.5 = 0.5 \\frac{v^2}{0.4}$.',
+                    'Giải ra: $v^2 = 5.66 \\times 0.4 = 2.265 \\implies v = 1.51\\text{ m/s}$.'
+                ],
+                answer: 'T = 5.66 N, v = 1.51 m/s'
+            },
+            {
+                id: 'MK-3/78',
+                chapter: 'ch3',
+                difficulty: 'medium',
+                title: 'Vận tốc tới hạn tại đỉnh vòng xiếc thẳng đứng (Vertical Circular Loop)',
+                source: 'Meriam & Kraige - Problem 3/78',
+                diagram: 'vertical_loop',
+                statementEn: 'A small 0.8-kg block slides along the inside of a smooth vertical circular track of radius R = 1.5 m. If the block passes the bottom point B with a speed v_B = 9 m/s, determine the normal force N_A exerted by the track on the block at the top point A.',
+                statementVi: 'Một vật nhỏ khối lượng 0.8 kg trượt không ma sát bên trong đường ray tròn thẳng đứng bán kính R = 1.5 m. Biết vật đi qua điểm thấp nhất B với tốc độ v_B = 9 m/s, hãy xác định áp lực pháp tuyến N_A của đường ray tác dụng lên vật tại đỉnh cao nhất A.',
+                steps: [
+                    'Áp dụng bảo toàn cơ năng từ đáy B lên đỉnh A (chênh lệch độ cao $h = 2R = 3.0\\text{ m}$): $$\\frac{1}{2}mv_B^2 = \\frac{1}{2}mv_A^2 + mg(2R)$$',
+                    'Tính vận tốc bình phương tại đỉnh A: $v_A^2 = v_B^2 - 4gR = 9^2 - 4(9.81)(1.5) = 81 - 58.86 = 22.14\\text{ m}^2/\\text{s}^2$.',
+                    'Tại đỉnh A, cả trọng lực $mg$ và phản lực $N_A$ đều hướng xuống về tâm O: $N_A + mg = m\\frac{v_A^2}{R}$.',
+                    'Thay số: $N_A = 0.8\\left(\\frac{22.14}{1.5} - 9.81\\right) = 0.8(14.76 - 9.81) = 3.96\\text{ N}$.'
+                ],
+                answer: 'N_A = 3.96 N'
+            },
+            {
+                id: 'MK-3/115',
+                chapter: 'ch3',
+                difficulty: 'medium',
+                title: 'Định lý Công - Động năng và Thế năng đàn hồi lò xo',
+                source: 'Meriam & Kraige - Problem 3/115',
+                diagram: 'spring_collar',
+                statementEn: 'The 2-kg collar A is released from rest in the position shown where the spring of stiffness k = 400 N/m is horizontal and unstretched (b = 0.4 m). Determine the velocity of the collar after it has fallen a distance h = 0.3 m along the smooth vertical guide.',
+                statementVi: 'Con trượt A khối lượng 2 kg được thả không vận tốc đầu tại vị trí lò xo độ cứng k = 400 N/m nằm ngang và chưa biến dạng (chiều dài tự nhiên b = 0.4 m). Tính vận tốc của con trượt sau khi rơi xuống một đoạn h = 0.3 m dọc theo thanh dẫn thẳng đứng nhẵn.',
+                steps: [
+                    'Vì thanh dẫn nhẵn (không ma sát), cơ năng của hệ bảo toàn: $T_1 + V_1 = T_2 + V_2$.',
+                    'Tại vị trí đầu (1): $v_1 = 0 \\implies T_1 = 0$; chọn mốc thế năng trọng trường tại (1) nên $V_{g1} = 0$, lò xo chưa giãn nên $V_{e1} = 0$.',
+                    'Tại vị trí (2) thấp hơn $h = 0.3\\text{ m}$: chiều dài lò xo là $L_2 = \\sqrt{0.4^2 + 0.3^2} = 0.5\\text{ m}$. Độ giãn lò xo: $\\delta_2 = 0.5 - 0.4 = 0.1\\text{ m}$.',
+                    'Phương trình bảo toàn cơ năng: $0 = \\frac{1}{2}mv_2^2 - mgh + \\frac{1}{2}k\\delta_2^2$.',
+                    'Thay số: $0 = \\frac{1}{2}(2)v_2^2 - 2(9.81)(0.3) + \\frac{1}{2}(400)(0.1)^2 \\implies v_2^2 = 5.886 - 2.0 = 3.886 \\implies v_2 = 1.97\\text{ m/s}$.'
+                ],
+                answer: 'v₂ = 1.97 m/s'
+            },
+            {
+                id: 'MK-3/142',
+                chapter: 'ch3',
+                difficulty: 'hard',
+                title: 'Định lý Công - Động năng có ma sát trên mặt nghiêng & Lò xo chặn',
+                source: 'Meriam & Kraige - Problem 3/142',
+                diagram: 'inclined_block',
+                statementEn: 'A 5-kg block is released from rest on a 30° incline at a distance d = 1.2 m above a spring of stiffness k = 1200 N/m. If the coefficient of kinetic friction is μ_k = 0.20, determine the maximum compression δ of the spring.',
+                statementVi: 'Một vật khối lượng 5 kg được thả không vận tốc đầu trên mặt phẳng nghiêng góc 30°, cách đầu một lò xo độ cứng k = 1200 N/m một đoạn d = 1.2 m. Biết hệ số ma sát trượt μ_k = 0.20, hãy tính độ nén cực đại δ của lò xo.',
+                steps: [
+                    'Tổng quãng đường vật trượt cho đến khi dừng lại tức thời tại vị trí lò xo nén cực đại là $s = d + \\delta = 1.2 + \\delta$.',
+                    'Áp dụng định lý Công - Động năng ($T_1 = 0, T_2 = 0$): $U_{\\text{trọng lực}} + U_{\\text{ma sát}} + U_{\\text{lò xo}} = 0$.',
+                    'Phản lực $N = mg\\cos 30^\\circ = 5(9.81)(0.866) = 42.48\\text{ N} \\implies F_k = 0.20(42.48) = 8.496\\text{ N}$.',
+                    'Phương trình công: $(mg\\sin 30^\\circ - F_k)(1.2 + \\delta) - \\frac{1}{2}k\\delta^2 = 0 \\implies (24.525 - 8.496)(1.2 + \\delta) - 600\\delta^2 = 0$.',
+                    'Rút gọn phương trình bậc hai: $600\\delta^2 - 16.03\\delta - 19.235 = 0 \\implies \\delta = 0.193\\text{ m} = 193\\text{ mm}$.'
+                ],
+                answer: 'δ = 0.193 m (193 mm)'
+            },
+            {
+                id: 'MK-3/182',
+                chapter: 'ch3',
+                difficulty: 'basic',
+                title: 'Nguyên lý Xung lượng - Động lượng cho lực biến thiên theo thời gian',
+                source: 'Meriam & Kraige - Problem 3/182',
+                diagram: 'inclined_block',
+                statementEn: 'A 25-kg crate initially at rest on a smooth horizontal floor is acted upon by a horizontal force F = 40 + 15t (N), where t is in seconds. Determine the velocity of the crate at t = 4 s.',
+                statementVi: 'Một thùng hàng khối lượng 25 kg ban đầu đứng yên trên sàn ngang nhẵn chịu tác dụng của lực ngang biến thiên theo thời gian F = 40 + 15t (N). Xác định vận tốc của thùng hàng tại thời điểm t = 4 s.',
+                steps: [
+                    'Áp dụng nguyên lý Xung lượng - Động lượng theo phương ngang: $\\int_{0}^{t} F\\,dt = mv_2 - mv_1$.',
+                    'Với $v_1 = 0$ và $t = 4\\text{ s}$: $$\\int_{0}^{4} (40 + 15t)\\,dt = 25v_2$$',
+                    'Tính tích phân xung lượng: $\\left[40t + 7.5t^2\\right]_0^4 = 40(4) + 7.5(16) = 160 + 120 = 280\\text{ N}\\cdot\\text{s}$.',
+                    'Suy ra vận tốc: $v_2 = \\frac{280}{25} = 11.2\\text{ m/s}$.'
+                ],
+                answer: 'v₂ = 11.2 m/s'
+            },
+            {
+                id: 'MK-3/214',
+                chapter: 'ch3',
+                difficulty: 'medium',
+                title: 'Bài toán va chạm đàn hồi không hoàn toàn (Direct Central Impact)',
+                source: 'Meriam & Kraige - Problem 3/214',
+                diagram: 'impact_spheres',
+                statementEn: 'Sphere A of mass m_A = 3 kg moving to the right with v_A = 6 m/s collides directly with sphere B of mass m_B = 5 kg moving to the left with v_B = 2 m/s. If the coefficient of restitution is e = 0.7, determine their velocities immediately after impact.',
+                statementVi: 'Quả cầu A khối lượng 3 kg chuyển động sang phải với vận tốc 6 m/s va chạm xuyên tâm trực diện với quả cầu B khối lượng 5 kg đang chuyển động sang trái với vận tốc 2 m/s. Biết hệ số phục hồi e = 0.7, tìm vận tốc của hai quả cầu ngay sau va chạm.',
+                steps: [
+                    'Chọn chiều dương hướng sang phải: $v_A = +6\\text{ m/s}$, $v_B = -2\\text{ m/s}$.',
+                    'Bảo toàn động lượng của hệ hai quả cầu: $m_A v_A + m_B v_B = m_A v_A\' + m_B v_B\' \\implies 3(6) + 5(-2) = 3v_A\' + 5v_B\' \\implies 3v_A\' + 5v_B\' = 8$ (1).',
+                    'Phương trình hệ số phục hồi: $e = \\frac{v_B\' - v_A\'}{v_A - v_B} \\implies 0.7 = \\frac{v_B\' - v_A\'}{6 - (-2)} \\implies v_B\' - v_A\' = 5.6$ (2).',
+                    'Giải hệ phương trình (1) và (2): từ (2) có $v_B\' = v_A\' + 5.6$, thế vào (1): $3v_A\' + 5(v_A\' + 5.6) = 8 \\implies 8v_A\' = -20 \\implies v_A\' = -2.5\\text{ m/s}$ (sang trái).',
+                    'Suy ra $v_B\' = -2.5 + 5.6 = +3.1\\text{ m/s}$ (sang phải).'
+                ],
+                answer: 'v_A\' = -2.5 m/s (trái), v_B\' = 3.1 m/s (phải)'
+            },
+
+            // CHAPTER 5: Plane Kinematics of Rigid Bodies (8 problems)
+            {
+                id: 'MK-5/14',
+                chapter: 'ch5',
+                difficulty: 'basic',
+                title: 'Chuyển động quay quanh trục cố định với gia tốc góc biến thiên',
+                source: 'Meriam & Kraige - Problem 5/14',
+                diagram: 'rolling_wheel',
+                statementEn: 'A flywheel rotating at 300 rev/min is brought to rest with a constant angular deceleration of 2 rad/s². Determine the number of revolutions N made by the flywheel before stopping and the time t required.',
+                statementVi: 'Một bánh đà đang quay với tốc độ 300 vòng/phút thì hãm phanh chậm dần đều với gia tốc góc α = -2 rad/s² cho đến khi dừng hẳn. Xác định số vòng N mà bánh đà quay được trước khi dừng và thời gian hãm t.',
+                steps: [
+                    'Đổi vận tốc góc ban đầu sang rad/s: $\\omega_0 = 300 \\times \\frac{2\\pi}{60} = 10\\pi = 31.42\\text{ rad/s}$.',
+                    'Thời gian dừng lại ($\\omega = 0$): $\\omega = \\omega_0 + \\alpha t \\implies 0 = 31.42 - 2t \\implies t = 15.71\\text{ s}$.',
+                    'Góc quay được: $\\omega^2 = \\omega_0^2 + 2\\alpha\\theta \\implies 0 = (31.42)^2 + 2(-2)\\theta \\implies \\theta = 246.7\\text{ rad}$.',
+                    'Số vòng quay được: $N = \\frac{\\theta}{2\\pi} = \\frac{246.7}{2\\pi} = 39.3\\text{ vòng}$.'
+                ],
+                answer: 'N = 39.3 vòng, t = 15.71 s'
+            },
+            {
+                id: 'MK-5/58',
+                chapter: 'ch5',
+                difficulty: 'basic',
+                title: 'Tâm vận tốc tức thời (IC) của thanh trượt tựa tường',
+                source: 'Meriam & Kraige - Problem 5/58',
+                diagram: 'ladder_wall',
+                statementEn: 'The 4-m ladder AB slides down the vertical wall and along the horizontal floor. At the instant when θ = 35°, end B has a velocity v_B = 3 m/s to the right. Determine the angular velocity ω of the ladder and the velocity of end A.',
+                statementVi: 'Chiếc thang AB dài 4 m trượt xuống dọc theo tường thẳng đứng và sàn ngang. Tại thời điểm góc nghiêng với sàn là θ = 35°, đầu B có vận tốc v_B = 3 m/s sang phải. Xác định vận tốc góc ω của thang và vận tốc đầu A.',
+                steps: [
+                    'Dựng đường thẳng vuông góc với $\\mathbf{v}_A$ (ngang qua A) và vuông góc với $\\mathbf{v}_B$ (thẳng đứng qua B). Giao điểm của chúng là tâm vận tốc tức thời $IC$.',
+                    'Từ hình chữ nhật tạo bởi A, B, góc tường và IC, ta có khoảng cách từ IC đến B và A: $r_{B/IC} = L\\sin 35^\\circ = 4\\sin 35^\\circ = 2.294\\text{ m}$ và $r_{A/IC} = L\\cos 35^\\circ = 4\\cos 35^\\circ = 3.277\\text{ m}$.',
+                    'Vận tốc góc của thang (ngược chiều kim đồng hồ): $\\omega = \\frac{v_B}{r_{B/IC}} = \\frac{3}{2.294} = 1.308\\text{ rad/s}$.',
+                    'Vận tốc đầu A hướng xuống dưới: $v_A = \\omega \\cdot r_{A/IC} = 1.308 \\times 3.277 = 4.28\\text{ m/s}$.'
+                ],
+                answer: 'ω = 1.31 rad/s (CCW), v_A = 4.28 m/s (xuống)'
+            },
+            {
+                id: 'MK-5/74',
+                chapter: 'ch5',
+                difficulty: 'medium',
+                title: 'Vận tốc các điểm trên bánh xe lăn không trượt',
+                source: 'Meriam & Kraige - Problem 5/74',
+                diagram: 'rolling_wheel',
+                statementEn: 'A wheel of outer radius R = 0.4 m and inner hub radius r = 0.2 m rolls to the right without slipping. If the center G has a velocity v_G = 2 m/s, determine the velocity of the top point of the outer rim and the velocity of the bottom point of the inner hub.',
+                statementVi: 'Một bánh xe có bán kính ngoài R = 0.4 m và bán kính trục trong r = 0.2 m lăn không trượt sang phải. Biết tâm G có vận tốc v_G = 2 m/s, xác định vận tốc điểm cao nhất trên vành ngoài và điểm thấp nhất trên trục trong.',
+                steps: [
+                    'Vì bánh xe lăn không trượt trên sàn, tâm vận tốc tức thời IC nằm tại điểm tiếp xúc đất C.',
+                    'Vận tốc góc của bánh xe (cùng chiều kim đồng hồ): $\\omega = \\frac{v_G}{R} = \\frac{2}{0.4} = 5\\text{ rad/s}$.',
+                    'Điểm cao nhất trên vành ngoài cách C một đoạn $2R = 0.8\\text{ m}$: $v_{\\text{top}} = \\omega (2R) = 5 \\times 0.8 = 4.0\\text{ m/s}\\ (\\rightarrow)$.',
+                    'Điểm thấp nhất trên trục trong cách C một đoạn $R - r = 0.4 - 0.2 = 0.2\\text{ m}$: $v_{\\text{hub}} = \\omega (R - r) = 5 \\times 0.2 = 1.0\\text{ m/s}\\ (\\rightarrow)$.'
+                ],
+                answer: 'v_top = 4.0 m/s (→), v_hub = 1.0 m/s (→)'
+            },
+            {
+                id: 'MK-5/83',
+                chapter: 'ch5',
+                difficulty: 'medium',
+                title: 'Bánh răng kẹp giữa hai thanh răng chuyển động ngược chiều',
+                source: 'Meriam & Kraige - Problem 5/83',
+                diagram: 'gear_rack',
+                statementEn: 'A gear of radius R = 0.2 m meshes with two horizontal racks. The upper rack moves to the right with v₁ = 3 m/s and the lower rack moves to the left with v₂ = 1 m/s. Determine the angular velocity ω of the gear and the velocity v_G of its center.',
+                statementVi: 'Một bánh răng bán kính R = 0.2 m ăn khớp với hai thanh răng nằm ngang. Thanh răng trên chuyển động sang phải với vận tốc v₁ = 3 m/s và thanh răng dưới chuyển động sang trái với vận tốc v₂ = 1 m/s. Xác định vận tốc góc ω của bánh răng và vận tốc tâm G.',
+                steps: [
+                    'Chọn chiều dương sang phải. Vận tốc điểm đỉnh A bằng $v_1 = +3\\text{ m/s}$, điểm đáy B bằng $v_2 = -1\\text{ m/s}$.',
+                    'Áp dụng công thức vận tốc tương đối giữa A và B (giả sử $\\omega$ cùng chiều kim đồng hồ): $v_A = v_B + \\omega(2R) \\implies 3 = -1 + \\omega(0.4) \\implies \\omega = \\frac{4}{0.4} = 10\\text{ rad/s}\\ (\\text{CW})$.',
+                    'Vận tốc tâm G của bánh răng là trung bình cộng vận tốc hai đầu đường kính: $v_G = \\frac{v_1 + v_2}{2} = \\frac{3 + (-1)}{2} = +1.0\\text{ m/s}\\ (\\rightarrow)$.'
+                ],
+                answer: 'ω = 10 rad/s (CW), v_G = 1.0 m/s (→)'
+            },
+            {
+                id: 'MK-5/92',
+                chapter: 'ch5',
+                difficulty: 'medium',
+                title: 'Phân tích vận tốc cơ cấu tay quay - con trượt (Crank-Slider)',
+                source: 'Meriam & Kraige - Problem 5/92',
+                diagram: 'crank_slider',
+                statementEn: 'Crank OA of length r = 0.15 m rotates clockwise with a constant angular velocity ω_OA = 10 rad/s. At the instant when OA is vertical (perpendicular to the horizontal slider path) and connecting rod AB of length L = 0.45 m makes an angle β with the horizontal, determine the angular velocity of AB and the velocity of piston B.',
+                statementVi: 'Tay quay OA dài r = 0.15 m quay cùng chiều kim đồng hồ với vận tốc góc không đổi ω_OA = 10 rad/s. Tại thời điểm OA thẳng đứng (vuông góc với phương trượt ngang của B) và thanh truyền AB dài L = 0.45 m, hãy xác định vận tốc góc của AB và vận tốc con trượt B.',
+                steps: [
+                    'Khi OA thẳng đứng, vận tốc điểm A hoàn toàn nằm ngang sang phải: $v_A = r\\omega_{OA} = 0.15 \\times 10 = 1.5\\text{ m/s}$.',
+                    'Vì $\\mathbf{v}_A$ nằm ngang sang phải và $\\mathbf{v}_B$ cũng nằm ngang sang phải, hai đường vuông góc với $\\mathbf{v}_A$ và $\\mathbf{v}_B$ song song với nhau (tâm IC của thanh AB ở vô cực).',
+                    'Do đó, tại thời điểm này thanh truyền AB chuyển động tịnh tiến tức thời: $\\omega_{AB} = 0$.',
+                    'Vận tốc của con trượt B bằng đúng vận tốc điểm A: $v_B = v_A = 1.5\\text{ m/s}$.'
+                ],
+                answer: 'ω_AB = 0, v_B = 1.5 m/s'
+            },
+            {
+                id: 'MK-5/105',
+                chapter: 'ch5',
+                difficulty: 'hard',
+                title: 'Cơ cấu tay quay - con trượt tại vị trí tay quay nằm ngang (Dead-center)',
+                source: 'Meriam & Kraige - Problem 5/105',
+                diagram: 'crank_slider',
+                statementEn: 'In the crank-slider mechanism, crank OA = 0.15 m rotates clockwise at a constant rate ω_OA = 10 rad/s. At the instant when OA is horizontal (aligned with the slider path), determine the angular velocity ω_AB of the connecting rod AB (L = 0.45 m) and the velocity v_B of the slider.',
+                statementVi: 'Trong cơ cấu tay quay - con trượt, tay quay OA = 0.15 m quay cùng chiều kim đồng hồ với vận tốc góc không đổi ω_OA = 10 rad/s. Tại thời điểm OA nằm ngang (thẳng hàng với đường trượt của B), hãy xác định vận tốc góc ω_AB của thanh truyền AB (L = 0.45 m) và vận tốc con trượt B.',
+                steps: [
+                    'Khi OA nằm ngang sang phải, điểm A chuyển động thẳng đứng đi xuống: $v_A = r\\omega_{OA} = 0.15 \\times 10 = 1.5\\text{ m/s}\\ (\\downarrow)$.',
+                    'Lúc này thanh truyền AB cũng nằm ngang dọc theo phương trượt của B.',
+                    'Dựng đường vuông góc với $\\mathbf{v}_A$ (nằm ngang qua A) và vuông góc với $\\mathbf{v}_B$ (thẳng đứng qua B). Hai đường này cắt nhau ngay tại điểm B! Vậy tâm vận tốc tức thời $IC \\equiv B$.',
+                    'Vì B trùng với IC nên vận tốc con trượt bằng không: $v_B = 0$.',
+                    'Vận tốc góc của thanh truyền AB (ngược chiều kim đồng hồ): $\\omega_{AB} = \\frac{v_A}{AB} = \\frac{1.5}{0.45} = 3.33\\text{ rad/s}\\ (\\text{CCW})$.'
+                ],
+                answer: 'v_B = 0, ω_AB = 3.33 rad/s (CCW)'
+            },
+            {
+                id: 'MK-5/118',
+                chapter: 'ch5',
+                difficulty: 'hard',
+                title: 'Phân tích gia tốc tương đối trong cơ cấu tay quay - con trượt',
+                source: 'Meriam & Kraige - Problem 5/118',
+                diagram: 'crank_slider',
+                statementEn: 'Continuing the previous crank-slider configuration (r = 0.15 m, L = 0.45 m, ω_OA = 10 rad/s constant, OA vertical), determine the angular acceleration α_AB of the connecting rod and the acceleration a_B of piston B.',
+                statementVi: 'Tiếp tục với cơ cấu tay quay - con trượt ở bài trên (r = 0.15 m, L = 0.45 m, ω_OA = 10 rad/s không đổi, OA thẳng đứng), hãy xác định gia tốc góc α_AB của thanh truyền và gia tốc a_B của con trượt B.',
+                steps: [
+                    'Vì $\\omega_{OA}$ không đổi ($\\alpha_{OA} = 0$), điểm A chỉ có gia tốc pháp tuyến hướng thẳng đứng xuống về O: $a_A = r\\omega_{OA}^2 = 0.15(10^2) = 15\\text{ m/s}^2\\ (\\downarrow)$.',
+                    'Góc $\\beta$ giữa AB và phương ngang thỏa mãn: $\\sin\\beta = \\frac{r}{L} = \\frac{0.15}{0.45} = \\frac{1}{3} \\implies \\beta = 19.47^\\circ$, $\\cos\\beta = 0.9428$.',
+                    'Viết phương trình gia tốc: $\\mathbf{a}_B = \\mathbf{a}_A + (\\mathbf{a}_{B/A})_n + (\\mathbf{a}_{B/A})_t$. Vì $\\omega_{AB} = 0$ nên $(a_{B/A})_n = 0$.',
+                    'Chiếu lên phương thẳng đứng $y$ ($a_{By} = 0$): $0 = -15 + (L\\alpha_{AB})\\cos 19.47^\\circ \\implies \\alpha_{AB} = \\frac{15}{0.45 \\times 0.9428} = 35.36\\text{ rad/s}^2\\ (\\text{CCW})$.',
+                    'Chiếu lên phương ngang $x$: $a_B = 0 + (L\\alpha_{AB})\\sin 19.47^\\circ = 15 \\tan 19.47^\\circ = 5.30\\text{ m/s}^2\\ (\\rightarrow)$.'
+                ],
+                answer: 'α_AB = 35.36 rad/s² (CCW), a_B = 5.30 m/s² (→)'
+            },
+            {
+                id: 'MK-5/132',
+                chapter: 'ch5',
+                difficulty: 'hard',
+                title: 'Gia tốc góc của thanh trượt tựa tường khi biết vận tốc và gia tốc đầu B',
+                source: 'Meriam & Kraige - Problem 5/132',
+                diagram: 'ladder_wall',
+                statementEn: 'The 4-m ladder AB slides down the vertical wall. At the instant when θ = 35°, end B moves to the right with a constant velocity v_B = 3 m/s (a_B = 0). Determine the angular acceleration α of the ladder at this instant.',
+                statementVi: 'Chiếc thang AB dài 4 m trượt xuống dọc theo tường thẳng đứng. Tại thời điểm θ = 35°, đầu B chuyển động sang phải với vận tốc không đổi v_B = 3 m/s (a_B = 0). Xác định gia tốc góc α của thang tại thời điểm này.',
+                steps: [
+                    'Từ kết quả bài MK-5/58, tại $\\theta = 35^\\circ$ ta đã tìm được $\\omega = 1.308\\text{ rad/s}$ (ngược chiều kim đồng hồ).',
+                    'Viết phương trình gia tốc tương đối giữa A và B: $\\mathbf{a}_A = \\mathbf{a}_B + (\\mathbf{a}_{A/B})_n + (\\mathbf{a}_{A/B})_t$.',
+                    'Vì $a_B = 0$, $(a_{A/B})_n = L\\omega^2 = 4(1.308)^2 = 6.843\\text{ m/s}^2$ (hướng từ A xuống B dọc theo thang), và $(a_{A/B})_t = L\\alpha = 4\\alpha$ (vuông góc với thang).',
+                    'Vì đầu A trượt thẳng đứng nên $a_{Ax} = 0$. Chiếu phương trình gia tốc lên phương ngang $x$ (hướng sang phải): $$0 = 0 + (L\\omega^2)\\cos 35^\\circ - (L\\alpha)\\sin 35^\\circ$$',
+                    'Rút gọn $L$ và giải tìm $\\alpha$: $\\alpha = \\frac{\\omega^2}{\\tan 35^\\circ} = \\frac{1.308^2}{0.7002} = 2.44\\text{ rad/s}^2\\ (\\text{CCW})$.'
+                ],
+                answer: 'α = 2.44 rad/s² (CCW)'
+            },
+
+            // CHAPTER 6: Plane Kinetics of Rigid Bodies (8 problems)
+            {
+                id: 'MK-6/28',
+                chapter: 'ch6',
+                difficulty: 'basic',
+                title: 'Thanh mảnh đồng chất thả quay quanh bản lề cố định',
+                source: 'Meriam & Kraige - Problem 6/28',
+                diagram: 'slender_bar_release',
+                statementEn: 'The uniform slender bar of mass m = 6 kg and length L = 1.2 m is released from rest in the horizontal position. Determine the initial angular acceleration α of the bar and the initial vertical reaction at the pin O.',
+                statementVi: 'Một thanh mảnh đồng chất khối lượng m = 6 kg, chiều dài L = 1.2 m được thả không vận tốc đầu từ vị trí nằm ngang. Xác định gia tốc góc ban đầu α của thanh và phản lực thẳng đứng ban đầu tại khớp bản lề O.',
+                steps: [
+                    'Mô men quán tính của thanh đối với đầu mút O: $I_O = \\frac{1}{3}mL^2 = \\frac{1}{3}(6)(1.2^2) = 2.88\\text{ kg}\\cdot\\text{m}^2$.',
+                    'Viết phương trình mô men đối với điểm cố định O: $\\sum M_O = I_O \\alpha \\implies mg\\frac{L}{2} = I_O \\alpha$.',
+                    'Thay số: $6(9.81)(0.6) = 2.88\\alpha \\implies \\alpha = \\frac{35.316}{2.88} = 12.26\\text{ rad/s}^2\\ (\\text{CW})$.',
+                    'Gia tốc khối tâm G ngay lúc thả ($\\omega = 0$): $\\bar{a}_y = \\alpha \\frac{L}{2} = 12.26 \\times 0.6 = 7.36\\text{ m/s}^2\\ (\\downarrow)$.',
+                    'Phương trình lực thẳng đứng: $mg - O_y = m\\bar{a}_y \\implies O_y = 6(9.81 - 7.36) = 14.7\\text{ N}\\ (\\uparrow)$.'
+                ],
+                answer: 'α = 12.26 rad/s², O_y = 14.7 N (↑)'
+            },
+            {
+                id: 'MK-6/42',
+                chapter: 'ch6',
+                difficulty: 'basic',
+                title: 'Ròng rọc có mô men quán tính nâng vật nặng',
+                source: 'Meriam & Kraige - Problem 6/42',
+                diagram: 'spool_cord',
+                statementEn: 'A uniform circular disk of mass M = 12 kg and radius R = 0.25 m is mounted on a fixed horizontal frictionless axle. A light cord wrapped around its rim supports a 4-kg block B. If the system is released from rest, determine the angular acceleration α of the disk and the tension T in the cord.',
+                statementVi: 'Một đĩa tròn đồng chất khối lượng M = 12 kg, bán kính R = 0.25 m lắp trên trục ngang cố định không ma sát. Một sợi dây nhẹ quấn quanh vành đĩa treo vật nặng B khối lượng 4 kg. Thả hệ không vận tốc đầu, tìm gia tốc góc α của đĩa và lực căng dây T.',
+                steps: [
+                    'Mô men quán tính của đĩa tròn: $I_O = \\frac{1}{2}MR^2 = \\frac{1}{2}(12)(0.25^2) = 0.375\\text{ kg}\\cdot\\text{m}^2$.',
+                    'Phương trình quay của đĩa: $T\\cdot R = I_O \\alpha \\implies 0.25T = 0.375\\alpha \\implies T = 1.5\\alpha$ (1).',
+                    'Phương trình tịnh tiến của vật B ($a_B = R\\alpha = 0.25\\alpha$): $m_B g - T = m_B a_B \\implies 4(9.81) - T = 4(0.25\\alpha) = \\alpha$ (2).',
+                    'Thế (1) vào (2): $39.24 - 1.5\\alpha = \\alpha \\implies 2.5\\alpha = 39.24 \\implies \\alpha = 15.70\\text{ rad/s}^2$.',
+                    'Suy ra lực căng dây: $T = 1.5(15.70) = 23.5\\text{ N}$.'
+                ],
+                answer: 'α = 15.70 rad/s², T = 23.5 N'
+            },
+            {
+                id: 'MK-6/65',
+                chapter: 'ch6',
+                difficulty: 'medium',
+                title: 'Lăn có ma sát dưới tác dụng của lực kéo ngang',
+                source: 'Meriam & Kraige - Problem 6/65',
+                diagram: 'rolling_wheel',
+                statementEn: 'A uniform circular cylinder of mass m = 20 kg and radius R = 0.3 m is pulled to the right by a horizontal force P = 120 N applied at the top of an inner hub of radius r = 0.15 m. Assuming the cylinder rolls without slipping, determine the acceleration of the center G and the minimum required coefficient of static friction μ_s.',
+                statementVi: 'Một hình trụ tròn đồng chất khối lượng m = 20 kg, bán kính R = 0.3 m được kéo sang phải bởi lực ngang P = 120 N đặt tại đỉnh trục trong bán kính r = 0.15 m. Giả sử trụ lăn không trượt, tìm gia tốc tâm G và hệ số ma sát nghỉ tối thiểu μ_s.',
+                steps: [
+                    'Mô men quán tính khối tâm: $\\bar{I} = \\frac{1}{2}mR^2 = \\frac{1}{2}(20)(0.3^2) = 0.9\\text{ kg}\\cdot\\text{m}^2$.',
+                    'Giả sử lực ma sát $F_{ms}$ hướng sang trái, lăn không trượt sang phải nên $\\bar{a} = R\\alpha = 0.3\\alpha$.',
+                    'Hệ phương trình động lực học: (1) $P - F_{ms} = m\\bar{a} \\implies 120 - F_{ms} = 20(0.3\\alpha) = 6\\alpha$; (2) $\\sum M_G = \\bar{I}\\alpha \\implies P\\cdot r + F_{ms}\\cdot R = \\bar{I}\\alpha \\implies 120(0.15) + 0.3F_{ms} = 0.9\\alpha$.',
+                    'Từ (1) suy ra $F_{ms} = 120 - 6\\alpha$, thế vào (2): $18 + 0.3(120 - 6\\alpha) = 0.9\\alpha \\implies 54 = 2.7\\alpha \\implies \\alpha = 20\\text{ rad/s}^2$.',
+                    'Suy ra $\\bar{a} = 0.3(20) = 6.0\\text{ m/s}^2$; $F_{ms} = 120 - 6(20) = 0\\text{ N}$! Do đó $\\mu_{s,\\min} = 0$.'
+                ],
+                answer: 'a_G = 6.0 m/s², μ_s(min) = 0'
+            },
+            {
+                id: 'MK-6/76',
+                chapter: 'ch6',
+                difficulty: 'medium',
+                title: 'Trụ tròn lăn không trượt xuống mặt phẳng nghiêng',
+                source: 'Meriam & Kraige - Problem 6/76',
+                diagram: 'incline_cylinder',
+                statementEn: 'A uniform solid circular cylinder of mass m and radius R rolls without slipping down an incline of angle θ = 25°. Determine the acceleration a_G of its center and the minimum coefficient of static friction μ_s required to prevent slipping.',
+                statementVi: 'Một hình trụ tròn đặc đồng chất khối lượng m, bán kính R lăn không trượt xuống mặt phẳng nghiêng góc θ = 25°. Xác định gia tốc khối tâm a_G của trụ và hệ số ma sát nghỉ tối thiểu μ_s để trụ không bị trượt.',
+                steps: [
+                    'Chọn trục $x$ hướng xuống dọc mặt nghiêng, trục $y$ vuông góc hướng lên. Mô men quán tính $\\bar{I} = \\frac{1}{2}mR^2$, điều kiện lăn không trượt $\\bar{a} = R\\alpha$.',
+                    'Phương trình lực theo phương $x$: $mg\\sin 25^\\circ - F_{ms} = m\\bar{a}$ (1). Phương trình lực phương $y$: $N = mg\\cos 25^\\circ$ (2).',
+                    'Phương trình mô men quanh khối tâm G: $F_{ms} R = \\bar{I}\\alpha = \\left(\\frac{1}{2}mR^2\\right)\\frac{\\bar{a}}{R} \\implies F_{ms} = \\frac{1}{2}m\\bar{a}$ (3).',
+                    'Thế (3) vào (1): $mg\\sin 25^\\circ = \\frac{3}{2}m\\bar{a} \\implies \\bar{a} = \\frac{2}{3}g\\sin 25^\\circ = \\frac{2}{3}(9.81)\\sin 25^\\circ = 2.76\\text{ m/s}^2$.',
+                    'Điều kiện không trượt: $F_{ms} \\le \\mu_s N \\implies \\frac{1}{3}mg\\sin 25^\\circ \\le \\mu_s mg\\cos 25^\\circ \\implies \\mu_{s,\\min} = \\frac{1}{3}\\tan 25^\\circ = 0.155$.'
+                ],
+                answer: 'a_G = 2.76 m/s², μ_s(min) = 0.155'
+            },
+            {
+                id: 'MK-6/89',
+                chapter: 'ch6',
+                difficulty: 'hard',
+                title: 'Ống chỉ kéo dây nằm ngang từ đáy trục trong (Spool Rolling)',
+                source: 'Meriam & Kraige - Problem 6/89',
+                diagram: 'spool_cord',
+                statementEn: 'A spool of mass m = 15 kg, outer radius R = 0.3 m, inner hub radius r = 0.15 m, and radius of gyration k_G = 0.22 m is pulled horizontally to the right by a cord wrapped around the bottom of its inner hub with tension T = 80 N. If it rolls without slipping, find the acceleration a_G of its center.',
+                statementVi: 'Một ống chỉ khối lượng m = 15 kg, bán kính ngoài R = 0.3 m, bán kính trục trong r = 0.15 m và bán kính quán tính k_G = 0.22 m được kéo ngang sang phải bởi lực căng dây T = 80 N quấn dưới đáy trục trong. Biết ống chỉ lăn không trượt, tìm gia tốc khối tâm a_G.',
+                steps: [
+                    'Mô men quán tính khối tâm: $\\bar{I} = mk_G^2 = 15(0.22^2) = 0.726\\text{ kg}\\cdot\\text{m}^2$.',
+                    'Lấy phương trình mô men quanh điểm tiếp xúc tức thời C (triệt tiêu lực ma sát $F_{ms}$ và phản lực $N$): $\\sum M_C = I_C \\alpha$.',
+                    'Mô men quán tính đối với điểm tiếp xúc C: $I_C = \\bar{I} + mR^2 = 0.726 + 15(0.3^2) = 0.726 + 1.35 = 2.076\\text{ kg}\\cdot\\text{m}^2$.',
+                    'Cánh tay đòn của lực kéo T đối với điểm tiếp xúc đất C là $(R - r) = 0.3 - 0.15 = 0.15\\text{ m}$ (gây quay cùng chiều kim đồng hồ).',
+                    'Phương trình mô men quanh C: $T(R - r) = I_C \\alpha \\implies 80(0.15) = 2.076\\alpha \\implies \\alpha = \\frac{12}{2.076} = 5.78\\text{ rad/s}^2 \\implies a_G = R\\alpha = 0.3(5.78) = 1.73\\text{ m/s}^2\\ (\\rightarrow)$.'
+                ],
+                answer: 'a_G = 1.73 m/s² (→)'
+            },
+            {
+                id: 'MK-6/118',
+                chapter: 'ch6',
+                difficulty: 'medium',
+                title: 'Định lý Công - Động năng cho thanh mảnh quay quanh trục cố định',
+                source: 'Meriam & Kraige - Problem 6/118',
+                diagram: 'slender_bar_release',
+                statementEn: 'The uniform slender bar of mass m = 6 kg and length L = 1.2 m is released from rest in the horizontal position. Using the principle of work and energy, determine the angular velocity ω of the bar as it passes through the vertical position.',
+                statementVi: 'Thanh mảnh đồng chất khối lượng m = 6 kg, chiều dài L = 1.2 m được thả không vận tốc đầu từ vị trí nằm ngang. Sử dụng định lý Công - Động năng, xác định vận tốc góc ω của thanh khi đi qua vị trí thẳng đứng.',
+                steps: [
+                    'Áp dụng định lý Công - Động năng giữa vị trí ngang (1) và thẳng đứng (2): $U_{1-2} = T_2 - T_1$.',
+                    'Ban đầu thanh đứng yên: $T_1 = 0$. Khi qua vị trí thẳng đứng, khối tâm G hạ thấp một đoạn $\\Delta h = \\frac{L}{2} = 0.6\\text{ m}$, nên công của trọng lực là $U_{1-2} = mg\\frac{L}{2}$.',
+                    'Động năng của thanh quay quanh trục cố định O: $T_2 = \\frac{1}{2}I_O\\omega^2 = \\frac{1}{2}\\left(\\frac{1}{3}mL^2\\right)\\omega^2 = \\frac{1}{6}mL^2\\omega^2$.',
+                    'Cân bằng phương trình: $mg\\frac{L}{2} = \\frac{1}{6}mL^2\\omega^2 \\implies \\omega = \\sqrt{\\frac{3g}{L}} = \\sqrt{\\frac{3 \\times 9.81}{1.2}} = 4.95\\text{ rad/s}$.'
+                ],
+                answer: 'ω = 4.95 rad/s'
+            },
+            {
+                id: 'MK-6/135',
+                chapter: 'ch6',
+                difficulty: 'medium',
+                title: 'Định lý Công - Động năng cho vật rắn lăn không trượt',
+                source: 'Meriam & Kraige - Problem 6/135',
+                diagram: 'incline_cylinder',
+                statementEn: 'A uniform solid cylinder of mass m = 10 kg and radius R = 0.2 m starts from rest and rolls without slipping down a 25° incline for a distance s = 3 m. Using the work-energy principle, determine the velocity v_G of its center at the end of the 3-m travel.',
+                statementVi: 'Một hình trụ tròn đặc đồng chất khối lượng m = 10 kg, bán kính R = 0.2 m bắt đầu lăn không trượt từ trạng thái nghỉ xuống mặt phẳng nghiêng góc 25° một đoạn s = 3 m. Dùng định lý Công - Động năng, tìm vận tốc khối tâm v_G cuối đoạn đường 3 m.',
+                steps: [
+                    'Vì trụ lăn không trượt, lực ma sát nghỉ không sinh công ($U_{ms} = 0$). Cơ năng bảo toàn: $U_{\\text{trọng lực}} = T_2 - 0$.',
+                    'Độ hạ độ cao của khối tâm: $h = s\\sin 25^\\circ = 3\\sin 25^\\circ = 1.268\\text{ m}$.',
+                    'Động năng toàn phần của trụ lăn: $T_2 = \\frac{1}{2}mv_G^2 + \\frac{1}{2}\\bar{I}\\omega^2$. Với $\\bar{I} = \\frac{1}{2}mR^2$ và $\\omega = \\frac{v_G}{R}$, ta có $T_2 = \\frac{1}{2}mv_G^2 + \\frac{1}{4}mv_G^2 = \\frac{3}{4}mv_G^2$.',
+                    'Cân bằng công và động năng: $mgh = \\frac{3}{4}mv_G^2 \\implies v_G = \\sqrt{\\frac{4}{3}gh} = \\sqrt{\\frac{4}{3}(9.81)(1.268)} = 4.07\\text{ m/s}$.'
+                ],
+                answer: 'v_G = 4.07 m/s'
+            },
+            {
+                id: 'MK-6/164',
+                chapter: 'ch6',
+                difficulty: 'hard',
+                title: 'Xung lượng - Động lượng góc của vật rắn (Va chạm vào thanh treo)',
+                source: 'Meriam & Kraige - Problem 6/164',
+                diagram: 'slender_bar_release',
+                statementEn: 'A uniform slender rod of mass M = 8 kg and length L = 1.5 m hangs freely from a hinge at O. A bullet of mass m = 0.05 kg traveling horizontally at v = 400 m/s strikes the rod at its lower end and becomes embedded in it. Determine the angular velocity ω of the rod immediately after impact.',
+                statementVi: 'Một thanh mảnh đồng chất khối lượng M = 8 kg, dài L = 1.5 m treo thẳng đứng tự do tại bản lề O. Một viên đạn khối lượng m = 0.05 kg bay ngang với vận tốc v = 400 m/s găm vào đầu dưới của thanh. Xác định vận tốc góc ω của thanh ngay sau va chạm.',
+                steps: [
+                    'Xét hệ gồm thanh và viên đạn, lấy mô men động lượng đối với bản lề O (triệt tiêu xung lực phản lực tại O).',
+                    'Mô men động lượng trước va chạm đối với O: $H_{O1} = m v L = 0.05 \\times 400 \\times 1.5 = 30\\text{ kg}\\cdot\\text{m}^2/\\text{s}$.',
+                    'Mô men quán tính của hệ (thanh + đạn) sau va chạm đối với O: $I_O = \\frac{1}{3}ML^2 + mL^2 = \\frac{1}{3}(8)(1.5^2) + 0.05(1.5^2) = 6.0 + 0.1125 = 6.1125\\text{ kg}\\cdot\\text{m}^2$.',
+                    'Bảo toàn mô men động lượng quanh O: $H_{O1} = I_O \\omega \\implies \\omega = \\frac{30}{6.1125} = 4.91\\text{ rad/s}$.'
+                ],
+                answer: 'ω = 4.91 rad/s'
+            }
+        ];
+
+        // ==================== 4. STATE MANAGEMENT ====================
+        const DEFAULT_STATE = {
+            examDate: '2026-12-28',
+            dailyHours: 2.5,
+            solvedIds: [],
+            reviewIds: [],
+            completedPlanDays: [],
+            activeTopicTab: 'ch2'
+        };
+
+        let appState = JSON.parse(localStorage.getItem('mk_dynamics_state')) || DEFAULT_STATE;
+
+        function saveState() {
+            localStorage.setItem('mk_dynamics_state', JSON.stringify(appState));
+            refreshUI();
+        }
+
+        // ==================== 5. INITIALIZATION & NAVIGATION ====================
+        window.onload = function() {
+            lucide.createIcons();
+            document.getElementById('input-exam-date').value = appState.examDate;
+            document.getElementById('input-daily-hours').value = appState.dailyHours;
+            refreshUI();
+            generateMockExam();
+        };
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-200/70');
+            });
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-200/70');
+
+            renderMath();
+        }
+
+        function updateSettings() {
+            appState.examDate = document.getElementById('input-exam-date').value || '2026-12-28';
+            appState.dailyHours = parseFloat(document.getElementById('input-daily-hours').value) || 2.5;
+            saveState();
+        }
+
+        function refreshUI() {
+            renderDashboard();
+            renderStudyPlan();
+            renderTopicsSection();
+            renderProblemBank();
+            lucide.createIcons();
+            renderMath();
+        }
+
+        function renderMath() {
+            if (window.renderMathInElement) {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false}
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        // ==================== 6. DASHBOARD RENDERING ====================
+        function getDaysRemaining() {
+            const today = new Date('2026-12-08T00:00:00');
+            const exam = new Date(appState.examDate + 'T00:00:00');
+            const diffTime = exam - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            return Math.max(1, diffDays);
+        }
+
+        function renderDashboard() {
+            const daysLeft = getDaysRemaining();
+            const formattedDate = appState.examDate.split('-').reverse().join('/');
+
+            document.getElementById('header-countdown').textContent = `Còn ${daysLeft} ngày (${formattedDate})`;
+            document.getElementById('display-exam-date').textContent = formattedDate;
+            document.getElementById('dash-days-left').textContent = `${daysLeft} Ngày`;
+
+            const totalProblems = PROBLEMS.length;
+            const solvedCount = appState.solvedIds.length;
+            const reviewCount = appState.reviewIds.length;
+            const pct = Math.round((solvedCount / totalProblems) * 100);
+
+            document.getElementById('dash-solved-count').textContent = solvedCount;
+            document.getElementById('dash-total-count').textContent = totalProblems;
+            document.getElementById('dash-review-count').textContent = `${reviewCount} bài đánh dấu cần xem lại`;
+            document.getElementById('dash-progress-bar').style.width = `${pct}%`;
+
+            document.getElementById('dash-daily-hours').textContent = appState.dailyHours;
+            document.getElementById('dash-plan-completed').textContent = `Đã hoàn thành ${appState.completedPlanDays.length}/${daysLeft} chặng kế hoạch`;
+
+            const chaptersContainer = document.getElementById('dash-chapters-list');
+            chaptersContainer.innerHTML = CHAPTERS.map(ch => {
+                const chProblems = PROBLEMS.filter(p => p.chapter === ch.id);
+                const chSolved = chProblems.filter(p => appState.solvedIds.includes(p.id)).length;
+                const chPct = Math.round((chSolved / chProblems.length) * 100);
+
+                const barColor = {
+                    blue: 'bg-blue-600',
+                    emerald: 'bg-emerald-500',
+                    purple: 'bg-purple-600',
+                    amber: 'bg-amber-500'
+                }[ch.color];
+
+                return `
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <div>
+                                <span class="text-xs font-bold uppercase text-slate-400">${ch.code} • Trọng số ${ch.weight}%</span>
+                                <h3 class="text-sm font-bold text-slate-800">${ch.title}</h3>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700">${chSolved}/${chProblems.length} bài (${chPct}%)</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2">
+                            <div class="${barColor} h-2 rounded-full transition-all duration-500" style="width: ${chPct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const plan = buildPlanSchedule();
+            const currentDayPlan = plan.find(d => !appState.completedPlanDays.includes(d.dayNum)) || plan[0];
+            const todayBox = document.getElementById('today-task-box');
+            if (currentDayPlan) {
+                todayBox.innerHTML = `
+                    <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100">
+                        <div class="text-xs font-bold text-blue-700">Chặng ${currentDayPlan.dayNum} (${currentDayPlan.dateStr})</div>
+                        <div class="text-sm font-bold text-slate-900 mt-1">${currentDayPlan.topicTitle}</div>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${currentDayPlan.taskDesc}</p>
+                        <div class="mt-3 flex items-center justify-between text-xs text-slate-500">
+                            <span>Thời lượng: <strong>${appState.dailyHours}h</strong></span>
+                            <button onclick="togglePlanDay(${currentDayPlan.dayNum})" class="text-blue-600 font-semibold hover:underline">
+                                ${appState.completedPlanDays.includes(currentDayPlan.dayNum) ? '✓ Đã xong' : 'Đánh dấu hoàn thành'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // ==================== 7. STUDY PLANNER RENDERING ====================
+        function buildPlanSchedule() {
+            const totalDays = getDaysRemaining();
+            const startDate = new Date('2026-12-08T00:00:00');
+            const schedule = [];
+
+            const studyDays = totalDays >= 6 ? totalDays - 2 : Math.max(1, totalDays - 1);
+            const totalWeight = CHAPTERS.reduce((sum, c) => sum + c.weight, 0);
+
+            let dayCursor = 1;
+            CHAPTERS.forEach((ch, idx) => {
+                let daysForCh = Math.max(1, Math.round((ch.weight / totalWeight) * studyDays));
+                if (idx === CHAPTERS.length - 1) {
+                    daysForCh = Math.max(1, studyDays - dayCursor + 1);
+                }
+
+                for (let i = 0; i < daysForCh && dayCursor <= studyDays; i++) {
+                    const d = new Date(startDate);
+                    d.setDate(startDate.getDate() + dayCursor - 1);
+                    const dateStr = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
+
+                    const isTheoryDay = i === 0;
+                    schedule.push({
+                        dayNum: dayCursor,
+                        dateStr: dateStr,
+                        chapterId: ch.id,
+                        topicTitle: `${ch.code}: ${ch.title}`,
+                        taskDesc: isTheoryDay
+                            ? `Đọc tóm tắt công thức KaTeX, nắm vững FBD & giải bài tập cơ bản (${ch.code}).`
+                            : `Luyện tập chuyên sâu dạng bài trung bình & khó (Buổi ${i + 1}/${daysForCh}).`,
+                        isFinalReview: false
+                    });
+                    dayCursor++;
+                }
+            });
+
+            while (dayCursor <= totalDays) {
+                const d = new Date(startDate);
+                d.setDate(startDate.getDate() + dayCursor - 1);
+                const dateStr = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
+                const isLast = dayCursor === totalDays;
+
+                schedule.push({
+                    dayNum: dayCursor,
+                    dateStr: dateStr,
+                    chapterId: 'all',
+                    topicTitle: isLast ? 'Thi thử bấm giờ & Rà soát công thức' : 'Tổng ôn bài khó & Sửa lỗi sai',
+                    taskDesc: isLast
+                        ? 'Làm trọn vẹn 1 đề thi thử 90 phút trong tab Thi thử, kiểm tra lại các hệ số và đơn vị.'
+                        : 'Giải lại toàn bộ các bài đã đánh dấu "Cần xem lại" ở cả 4 chuyên đề.',
+                    isFinalReview: true
+                });
+                dayCursor++;
+            }
+
+            return schedule;
+        }
+
+        function togglePlanDay(dayNum) {
+            const idx = appState.completedPlanDays.indexOf(dayNum);
+            if (idx > -1) {
+                appState.completedPlanDays.splice(idx, 1);
+            } else {
+                appState.completedPlanDays.push(dayNum);
+            }
+            saveState();
+        }
+
+        function renderStudyPlan() {
+            const schedule = buildPlanSchedule();
+            const grid = document.getElementById('plan-days-grid');
+
+            grid.innerHTML = schedule.map(item => {
+                const done = appState.completedPlanDays.includes(item.dayNum);
+                const badgeClass = item.isFinalReview
+                    ? 'bg-amber-100 text-amber-800'
+                    : 'bg-blue-100 text-blue-800';
+
+                return `
+                    <div class="p-4 rounded-2xl border transition flex flex-col justify-between ${done ? 'bg-emerald-50/50 border-emerald-200' : 'bg-slate-50 border-slate-200/80'}">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold ${badgeClass}">Ngày ${item.dayNum} • ${item.dateStr}</span>
+                                <span class="text-xs font-semibold text-slate-500">${appState.dailyHours}h</span>
+                            </div>
+                            <h3 class="text-sm font-bold text-slate-900 mt-1">${item.topicTitle}</h3>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${item.taskDesc}</p>
+                        </div>
+                        <button onclick="togglePlanDay(${item.dayNum})" class="mt-4 w-full py-2 px-3 rounded-xl text-xs font-semibold transition flex items-center justify-center space-x-1.5 ${done ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'}">
+                            <i data-lucide="${done ? 'check-circle' : 'circle'}" class="w-4 h-4"></i>
+                            <span>${done ? 'Đã hoàn thành' : 'Đánh dấu xong'}</span>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== 8. TOPICS & FORMULAS RENDERING ====================
+        function selectTopicTab(chId) {
+            appState.activeTopicTab = chId;
+            saveState();
+        }
+
+        function renderTopicsSection() {
+            const pillsContainer = document.getElementById('topic-pills');
+            pillsContainer.innerHTML = CHAPTERS.map(ch => {
+                const active = appState.activeTopicTab === ch.id;
+                return `
+                    <button onclick="selectTopicTab('${ch.id}')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition ${active ? 'bg-slate-900 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}">
+                        ${ch.code}: ${ch.title}
+                    </button>
+                `;
+            }).join('');
+
+            const activeCh = CHAPTERS.find(c => c.id === appState.activeTopicTab) || CHAPTERS[0];
+            const chProblems = PROBLEMS.filter(p => p.chapter === activeCh.id);
+
+            const container = document.getElementById('topic-detail-container');
+            container.innerHTML = `
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold">${activeCh.code}</span>
+                            <span class="text-xs font-medium text-slate-400">${activeCh.enTitle}</span>
+                        </div>
+                        <h2 class="text-xl font-bold text-slate-900 mt-2">${activeCh.title}</h2>
+                        <p class="text-sm text-slate-600 mt-1">${activeCh.summary}</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3 flex items-center space-x-2">
+                            <i data-lucide="sigma" class="w-4 h-4 text-blue-600"></i>
+                            <span>Hệ thống công thức cốt lõi</span>
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ${activeCh.formulas.map(f => `
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                                    <div class="text-xs font-bold text-slate-700 mb-2">${f.name}</div>
+                                    <div class="text-sm text-slate-900 overflow-x-auto">$$${f.tex}$$</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200">
+                        <h4 class="text-xs font-bold text-amber-900 uppercase tracking-wider mb-2 flex items-center space-x-1.5">
+                            <i data-lucide="lightbulb" class="w-4 h-4 text-amber-600"></i>
+                            <span>Lưu ý giải nhanh & Tránh bẫy đề thi</span>
+                        </h4>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-amber-900/90 list-disc list-inside">
+                            ${activeCh.tips.map(t => `<li>${t}</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-between">
+                        <span class="text-sm font-bold text-slate-800">Có ${chProblems.length} bài tập luyện tập cho chuyên đề này</span>
+                        <button onclick="goToChapterProblems('${activeCh.id}')" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold rounded-xl transition">
+                            Luyện bài tập ${activeCh.code} →
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function goToChapterProblems(chId) {
+            document.getElementById('filter-chapter').value = chId;
+            switchTab('bank');
+            renderProblemBank();
+        }
+
+        // ==================== 9. PROBLEM BANK RENDERING ====================
+        function toggleSolved(id) {
+            const idx = appState.solvedIds.indexOf(id);
+            if (idx > -1) appState.solvedIds.splice(idx, 1);
+            else appState.solvedIds.push(id);
+            saveState();
+        }
+
+        function toggleReview(id) {
+            const idx = appState.reviewIds.indexOf(id);
+            if (idx > -1) appState.reviewIds.splice(idx, 1);
+            else appState.reviewIds.push(id);
+            saveState();
+        }
+
+        function toggleSolutionBox(id) {
+            const box = document.getElementById(`sol-${id}`);
+            const btn = document.getElementById(`sol-btn-${id}`);
+            if (box.classList.contains('hidden')) {
+                box.classList.remove('hidden');
+                btn.innerHTML = `<i data-lucide="eye-off" class="w-4 h-4"></i><span>Ẩn lời giải</span>`;
+            } else {
+                box.classList.add('hidden');
+                btn.innerHTML = `<i data-lucide="eye" class="w-4 h-4"></i><span>Xem hướng dẫn giải & Đáp số</span>`;
+            }
+            lucide.createIcons();
+            renderMath();
+        }
+
+        function renderProblemBank() {
+            const chFilter = document.getElementById('filter-chapter').value;
+            const diffFilter = document.getElementById('filter-difficulty').value;
+            const statusFilter = document.getElementById('filter-status').value;
+
+            const filtered = PROBLEMS.filter(p => {
+                if (chFilter !== 'all' && p.chapter !== chFilter) return false;
+                if (diffFilter !== 'all' && p.difficulty !== diffFilter) return false;
+                const isSolved = appState.solvedIds.includes(p.id);
+                const isReview = appState.reviewIds.includes(p.id);
+                if (statusFilter === 'solved' && !isSolved) return false;
+                if (statusFilter === 'unsolved' && isSolved) return false;
+                if (statusFilter === 'review' && !isReview) return false;
+                return true;
+            });
+
+            document.getElementById('bank-count-label').textContent = `Hiển thị ${filtered.length} / ${PROBLEMS.length} bài tập`;
+
+            const container = document.getElementById('problems-list-container');
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-10 text-center border border-slate-200">
+                        <p class="text-slate-500 text-sm">Không tìm thấy bài tập nào khớp với bộ lọc hiện tại.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(p => renderProblemCardHTML(p)).join('');
+            lucide.createIcons();
+            renderMath();
+        }
+
+        function renderProblemCardHTML(p, prefix = '') {
+            const isSolved = appState.solvedIds.includes(p.id);
+            const isReview = appState.reviewIds.includes(p.id);
+            const domId = prefix + p.id.replace('/', '-');
+
+            const diffBadge = {
+                basic: '<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-semibold">Cơ bản</span>',
+                medium: '<span class="px-2 py-0.5 rounded-md bg-blue-100 text-blue-800 text-xs font-semibold">Trung bình</span>',
+                hard: '<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 text-xs font-semibold">Khó</span>'
+            }[p.difficulty];
+
+            return `
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border ${isSolved ? 'border-emerald-200' : 'border-slate-200'} shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                        <div class="flex items-center space-x-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">${p.id}</span>
+                            ${diffBadge}
+                            <span class="text-xs text-slate-400 hidden sm:inline">${p.source}</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="toggleReview('${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center space-x-1 ${isReview ? 'bg-amber-50 border-amber-300 text-amber-700' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'}">
+                                <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+                                <span>${isReview ? 'Đã đánh dấu' : 'Cần xem lại'}</span>
+                            </button>
+                            <button onclick="toggleSolved('${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center space-x-1 ${isSolved ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}">
+                                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                <span>${isSolved ? 'Đã làm xong' : 'Đánh dấu đã làm'}</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-center">
+                        <div class="lg:col-span-2 space-y-2.5">
+                            <h3 class="text-base font-bold text-slate-900">${p.title}</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 italic bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <strong>[Original Text]:</strong> ${p.statementEn}
+                            </p>
+                            <p class="text-sm text-slate-800 leading-relaxed">
+                                <strong>Đề bài:</strong> ${p.statementVi}
+                            </p>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            ${DIAGRAMS[p.diagram] || ''}
+                            <span class="text-[11px] text-slate-400 mt-1.5">Hình vẽ mô phỏng sơ đồ bài toán</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button id="sol-btn-${domId}" onclick="toggleSolutionBox('${domId}')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition flex items-center space-x-2">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                            <span>Xem hướng dẫn giải & Đáp số</span>
+                        </button>
+
+                        <div id="sol-${domId}" class="hidden mt-4 p-4 sm:p-5 rounded-xl bg-blue-50/50 border border-blue-100 space-y-3">
+                            <div class="text-xs font-bold uppercase tracking-wider text-blue-800">Hướng dẫn giải chi tiết:</div>
+                            <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                                ${p.steps.map(s => `<li>${s}</li>`).join('')}
+                            </ol>
+                            <div class="pt-2 border-t border-blue-200/60 flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-500">ĐÁP SỐ CHUẨN:</span>
+                                <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs sm:text-sm font-bold">${p.answer}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== 10. MOCK EXAM GENERATOR & TIMER ====================
+        let examTimerInterval = null;
+        let examSecondsLeft = 90 * 60;
+
+        function generateMockExam() {
+            const kinPool = PROBLEMS.filter(p => p.chapter === 'ch2' || p.chapter === 'ch5');
+            const ch3Pool = PROBLEMS.filter(p => p.chapter === 'ch3');
+            const ch6Pool = PROBLEMS.filter(p => p.chapter === 'ch6');
+
+            const q1 = kinPool[Math.floor(Math.random() * kinPool.length)];
+            const q2 = ch3Pool[Math.floor(Math.random() * ch3Pool.length)];
+            const q3 = ch6Pool[Math.floor(Math.random() * ch6Pool.length)];
+
+            const examQuestions = [
+                { label: 'Câu 1 (Động học - 3.0 điểm)', problem: q1 },
+                { label: 'Câu 2 (Động lực học chất điểm - 3.5 điểm)', problem: q2 },
+                { label: 'Câu 3 (Động lực học vật rắn - 3.5 điểm)', problem: q3 }
+            ];
+
+            const container = document.getElementById('mock-exam-container');
+            container.innerHTML = examQuestions.map((item, idx) => `
+                <div class="space-y-2">
+                    <div class="inline-block px-3 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-bold">
+                        ${item.label}
+                    </div>
+                    ${renderProblemCardHTML(item.problem, `exam-${idx}-`)}
+                </div>
+            `).join('');
+
+            clearInterval(examTimerInterval);
+            examSecondsLeft = 90 * 60;
+            updateTimerDisplay();
+            examTimerInterval = setInterval(() => {
+                if (examSecondsLeft > 0) {
+                    examSecondsLeft--;
+                    updateTimerDisplay();
+                } else {
+                    clearInterval(examTimerInterval);
+                }
+            }, 1000);
+
+            lucide.createIcons();
+            renderMath();
+        }
+
+        function updateTimerDisplay() {
+            const m = Math.floor(examSecondsLeft / 60);
+            const s = examSecondsLeft % 60;
+            document.getElementById('exam-timer').textContent =
+                `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        // ==================== 11. BACKUP & RESTORE ====================
+        function openBackupModal() {
+            document.getElementById('backup-modal').classList.remove('hidden');
+            document.getElementById('backup-msg').classList.add('hidden');
+        }
+
+        function closeBackupModal() {
+            document.getElementById('backup-modal').classList.add('hidden');
+        }
+
+        function exportProgress() {
+            const jsonStr = JSON.stringify(appState);
+            const tempInput = document.createElement('textarea');
+            tempInput.value = jsonStr;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const msg = document.getElementById('backup-msg');
+            msg.textContent = '✓ Đã sao chép mã sao lưu vào bộ nhớ tạm!';
+            msg.className = 'mt-3 text-xs text-center font-semibold text-emerald-600';
+        }
+
+        function importProgress() {
+            const msg = document.getElementById('backup-msg');
+            try {
+                const raw = document.getElementById('import-json-input').value.trim();
+                const parsed = JSON.parse(raw);
+                if (parsed && Array.isArray(parsed.solvedIds)) {
+                    appState = { ...DEFAULT_STATE, ...parsed };
+                    saveState();
+                    msg.textContent = '✓ Khôi phục tiến độ thành công!';
+                    msg.className = 'mt-3 text-xs text-center font-semibold text-emerald-600';
+                } else {
+                    throw new Error('Invalid format');
+                }
+            } catch (e) {
+                msg.textContent = '✗ Mã JSON không hợp lệ. Vui lòng kiểm tra lại.';
+                msg.className = 'mt-3 text-xs text-center font-semibold text-rose-600';
+            }
+        }
+    </script>
+</body>
+</html>
